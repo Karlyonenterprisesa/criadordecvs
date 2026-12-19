@@ -1,8 +1,9 @@
-/* Adivision Tech — consentimento de cookies, Google Consent Mode v2, Analytics e AdSense.
+/* Adivision Tech — consentimento de cookies, Google Consent Mode v2 e AdSense (Analytics opcional).
    - GA_ID: preencha com o ID do Google Analytics 4 (ex.: "G-XXXXXXXXXX").
    - AD_SLOT: opcional. ID de um bloco de anúncios criado no AdSense (só números).
      Se ficar vazio, o AdSense usa os "Anúncios automáticos" (se activados na sua conta).
-   Anúncios só aparecem em páginas com <body data-ads="on"> e só depois de consentimento. */
+   Anúncios só aparecem em páginas com <body data-ads="on"> e só depois de consentimento.
+   O script do AdSense NÃO deve estar no <head> das páginas: é carregado aqui, depois de aceitar. */
 (function () {
   "use strict";
   var CFG = {
@@ -62,11 +63,11 @@
     if (document.getElementById("cookieBanner")) return;
     var d = document.createElement("div");
     d.id = "cookieBanner"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Aviso de cookies");
-    d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#0b1a33;color:#fff;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(0,0,0,.3);font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif";
+    d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#0b1a33;color:#fff;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(0,0,0,.3);font:14px/1.5 Outfit,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif";
     d.innerHTML = '<div style="max-width:860px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap">' +
-      '<p style="margin:0;flex:1 1 280px">Usamos cookies opcionais para estatísticas e anúncios (Google), só com o seu consentimento. A criação do CV não depende deles. <a href="/cookies" style="color:#9cc0ff">Saber mais</a></p>' +
-      '<button id="ckNo" type="button" style="min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:transparent;color:#fff;font-weight:700">Recusar</button>' +
-      '<button id="ckYes" type="button" style="min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#2f74ff;color:#fff;font-weight:800">Aceitar</button></div>';
+      '<p style="margin:0;flex:1 1 280px">Usamos cookies opcionais para anúncios (Google), só com o seu consentimento. A criação do CV não depende deles. <a href="/cookies" style="color:#fff;text-decoration:underline">Saber mais</a></p>' +
+      '<button id="ckNo" type="button" style="min-height:44px;padding:0 18px;border-radius:3px;border:1.5px solid #fff;background:transparent;color:#fff;font-weight:800;text-transform:uppercase;font-family:inherit">Recusar</button>' +
+      '<button id="ckYes" type="button" style="min-height:44px;padding:0 18px;border-radius:3px;border:0;background:#0148E0;color:#fff;font-weight:800;text-transform:uppercase;font-family:inherit">Aceitar</button></div>';
     document.body.appendChild(d);
     document.getElementById("ckNo").onclick = function () { choose("denied"); };
     document.getElementById("ckYes").onclick = function () { choose("granted"); };

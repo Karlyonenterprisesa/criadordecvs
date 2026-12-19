@@ -100,15 +100,6 @@
      "value": "public, max-age=2592000, stale-while-revalidate=86400"
     }
    ]
-  },
-  {
-   "source": "/vagas-data.json",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "public, max-age=0, must-revalidate"
-    }
-   ]
   }
  ],
  "rewrites": [
@@ -119,6 +110,10 @@
   {
    "source": "/sobre",
    "destination": "/sobre.html"
+  },
+  {
+   "source": "/apoiar",
+   "destination": "/apoiar.html"
   },
   {
    "source": "/contactos",
@@ -147,17 +142,8 @@
   {
    "source": "/preparar-entrevista",
    "destination": "/preparar-entrevista.html"
-  },
-  {
-   "source": "/admin",
-   "destination": "/admin/index.html"
-  },
-  {
-   "source": "/api/callback",
-   "destination": "/api/callback"
   }
  ],
  "cleanUrls": true,
- "buildCommand": "node og-fetch.js && node build.js",
  "outputDirectory": "."
 }

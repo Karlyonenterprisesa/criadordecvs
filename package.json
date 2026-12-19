@@ -1,1 +1,4 @@
-{"name":"adivision-cv-builder","private":true,"scripts":{"build":"node og-fetch.js && node build.js"}}
+{
+ "name": "adivision-cv-builder",
+ "private": true
+}
