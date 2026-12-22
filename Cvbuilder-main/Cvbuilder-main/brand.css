@@ -80,7 +80,7 @@ hr{border:0;height:1px;background:var(--sbb-line);margin:30px 0}
 .ec-ins-t{max-width:760px;margin:0 auto 14px;text-align:left;hyphens:none}
 .ec-ins-t.c{text-align:center}
 .ec-ins-b{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
-}
+@media(max-width:520px){
 header.site .bar{padding:12px 12px 10px!important}
 header.site .bar .lang-sw{position:static;transform:none;margin-top:6px}
 header.site .brand span{font-size:17px}
@@ -241,3 +241,24 @@ body.is-app .sbb-app-ft .sbb-ft-note p{margin:4px 0;font-size:12.5px;color:var(-
 }
 body.is-app .sbb-app-ft .social-btn{border:0!important;outline:0}
 body.is-app .sbb-app-ft .sbb-ft-note,body.is-app .sbb-app-ft .sbb-ft-note p{text-align:center!important;text-align-last:center!important;hyphens:none!important}
+
+/* home em computador: uma coluna, na mesma ordem do telemóvel */
+@media(min-width:1100px){
+  body.is-app .view-home{display:block;max-width:980px;margin:0 auto}
+  body.is-app .view-home .home-left{position:static;top:auto}
+  body.is-app .view-home .home-right{margin-top:4px}
+  body.is-app .view-home .section-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  body.is-app .view-home .app-footer{max-width:none;margin-top:44px}
+}
+/* títulos das secções em azul-marinho (a regra de extras.css tinha mais especificidade) */
+body.is-app .section-card .sc-label.sc-label{color:var(--sbb-navy)}
+
+/* seletor Currículo/Carta e menu inferior: planos, sem degradé nem sombra */
+body.is-app .home-seg{background:var(--sbb-navy);background-image:none;border:0}
+body.is-app .home-seg button.on{background:var(--sbb-blue)!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+body.is-app .nav-btn.active{background:var(--sbb-navy)!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+body.is-app :is(.act-btn.main,.act-btn){box-shadow:none}
+
+/* seletor PT/EN: à direita no computador, por baixo da marca no telemóvel */
+@media(min-width:521px){html body header.site .bar .lang-sw{position:absolute!important;right:14px;top:50%;transform:translateY(-50%);margin:0!important}}
+@media(max-width:520px){html body header.site .bar .lang-sw{position:static!important;transform:none;margin:6px 0 0!important}}

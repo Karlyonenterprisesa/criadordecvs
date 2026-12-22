@@ -1,4 +1,4 @@
-const CACHE="adivision-tech-v52";
+const CACHE="adivision-tech-v53";
 const PRE=["./","index.html","manifest.json","icon-192.png","icon-512.png","icon-80.png","img/banner-cv-builder.webp","img/fundador.webp","apple-touch-icon.png","favicon-32.png","site.css","site.js","pwa.js","extras.css","extras.js","brand.css","app.js","apoiar.js","img/fundador-splash.webp","img/sacaita-perfil.webp","dicas-de-carreira","sobre","apoiar","contactos","privacidade","termos","cookies","carta-de-apresentacao","erros-no-curriculo","preparar-entrevista"];
 self.addEventListener("install",e=>{ self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{}))))); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
