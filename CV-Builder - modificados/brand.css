@@ -1,0 +1,304 @@
+/* Adivision Tech — identidade visual partilhada com o ENCORP (mesma entidade: Alcartel Digital Vision · Karlyon Enterprise S.A.) Tokens, tipo de letra, cabeçalho, rodapé, cards e botões iguais aos do ENCORP (css/sbb.css). Carregar SEMPRE por último: depois de site.css e extras.css (e depois do <style> da app em index.html). NÃO mexe no papel do currículo (.cv-page): os temas de cor do CV (azul, vermelho, verde…) são do utilizador e ficam como estão. */
+
+:root{
+  /* tokens ENCORP */
+  --sbb-navy:#0b1a33;
+  --sbb-navy2:#0a1850;
+  --sbb-blue:#0148E0;
+  --sbb-text:#0f2547;
+  --sbb-muted:#5b6b85;
+  --sbb-line:#dfe6f0;
+  --sbb-soft:#eef3fb;
+  --sbb-gold:#e8a317;
+  --sbb-w:1140px;
+  --fonte-titulo:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --fonte-texto:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+
+  /* mapeia as variáveis antigas do CV para a paleta do ENCORP */
+  --navy:#0b1a33; --navy-900:#0b1a33; --navy-950:#0b1a33; --navy-800:#0f2547; --navy-700:#0a1850;
+  --blue:#0148E0; --blue-600:#0148E0; --blue-500:#0a1850; --blue-100:#e7ecf4;
+  --ink:#0f2547; --muted:#5b6b85; --line:#dfe6f0;
+  --gold:#e8a317; --gold-l:#e8a317; --gold-d:#e8a317;
+  --bg:#ffffff;
+}
+/* sem sombras nem relevo (como no ENCORP) */
+*,*::before,*::after{text-shadow:none!important}
+/* TIPO DE LETRA */
+body,button,input,select,textarea{font-family:var(--fonte-texto)}
+body:not(.is-app){background:#fff!important;color:var(--sbb-text);font-size:16px;line-height:1.65}
+header.site .brand,nav.main a,h1,h2,h3,h4,.tb-brand,.tb-sub{font-family:var(--fonte-titulo)!important}
+/* PÁGINAS ESTÁTICAS (body sem .is-app) */
+body:not(.is-app) .wrap{max-width:960px!important}
+/* cabeçalho: logótipo em cima, barra azul-marinho por baixo */
+header.site{background:#fff!important;border:0!important;color:var(--sbb-navy);position:static!important;box-shadow:none!important}
+header.site .bar{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0;padding:16px 56px!important;text-align:center}
+header.site .brand{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;color:var(--sbb-navy)!important;text-decoration:none}
+header.site .brand img{width:52px;height:52px;border-radius:0;background:transparent}
+header.site .brand span{display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--sbb-navy)!important;font-weight:800;font-size:20px;line-height:1.15;letter-spacing:.2px;text-transform:uppercase}
+header.site .brand small{display:block;margin-top:2px;font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--sbb-muted);text-transform:none}
+header.site .bar .lang-sw{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0;background:var(--sbb-soft);border:1px solid var(--sbb-line)}
+header.site .bar .lang-sw button{color:var(--sbb-navy)!important}
+header.site .bar .lang-sw button.on,header.site .bar .lang-sw button[aria-pressed="true"],header.site .bar .lang-sw button.active{background:var(--sbb-navy)!important;color:#fff!important}
+header.site nav.main{display:flex;justify-content:safe center;flex-wrap:nowrap;gap:0;margin:0;width:auto;background:var(--sbb-navy);padding:0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+header.site nav.main::-webkit-scrollbar{display:none}
+header.site nav.main a{flex:0 0 auto;white-space:nowrap;background:none!important;color:#fff!important;border-radius:0!important;padding:16px .8em!important;font-size:13px!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.3px}
+header.site nav.main a:hover,header.site nav.main a[aria-current],header.site nav.main a[aria-current="page"]{background:var(--sbb-navy2)!important;color:#fff!important}
+/* títulos */
+body:not(.is-app) main{padding:22px 0 40px}
+.title{background:none!important;border:0!important;border-radius:0!important;color:var(--sbb-navy)!important;padding:0!important;margin:6px 0 14px!important;text-align:center}
+.title h1,main h1{color:var(--sbb-navy)!important;text-transform:uppercase;text-align:center!important;font-weight:800;letter-spacing:.3px;font-size:clamp(24px,4vw,34px)!important;line-height:1.2;margin:10px 0 8px}
+.title p{color:var(--sbb-muted)!important;opacity:1!important;text-align:center!important}
+body:not(.is-app) main h2{background:none!important;border:0!important;border-radius:0!important;color:var(--sbb-navy)!important;text-transform:uppercase;text-align:center!important;font-weight:800;letter-spacing:.3px;font-size:clamp(19px,2.8vw,26px)!important;line-height:1.2;padding:0!important;margin:34px 0 14px!important}
+main h3{color:var(--sbb-navy)}
+/* cards (como .ec-ins-c do ENCORP) */
+.card,figure,.toc,.keybox,.author,.links a.row,.social-list a{background:#fff!important;border:1px solid var(--sbb-line)!important;border-radius:14px!important;color:var(--sbb-text)}
+.toc{border-left:4px solid var(--sbb-blue)!important}
+.keybox,.quote{border-left:4px solid var(--sbb-gold)!important}
+.links a.row:hover{transform:none!important;border-color:var(--sbb-blue)!important}
+.cta,a.btn,.btn-site{display:inline-block;background:var(--sbb-blue)!important;background-image:none!important;color:#fff!important;border:0!important;border-radius:3px!important;padding:14px 24px;font-weight:800;font-size:14px;letter-spacing:.2px;text-transform:uppercase;text-decoration:none!important;cursor:pointer;transition:background .15s ease}
+.cta:hover,a.btn:hover,.btn-site:hover{background:var(--sbb-navy2)!important;color:#fff!important}
+.btn-site.alt,a.btn.alt{background:#fff!important;color:var(--sbb-navy)!important;border:1px solid var(--sbb-navy)!important}
+:focus-visible{outline:3px solid var(--sbb-blue)!important;outline-offset:2px}
+.skip:focus{background:var(--sbb-navy)!important;color:#fff!important}
+hr{border:0;height:1px;background:var(--sbb-line);margin:30px 0}
+/* fundador (como .ec-fund) */
+.founder,.ec-fund{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--sbb-line);border-left:4px solid var(--sbb-gold);border-radius:14px;padding:16px;margin:14px 0 22px;text-align:left}
+.founder img,.ec-fund img{width:132px;height:132px;aspect-ratio:1/1;object-fit:cover;object-position:50% 18%;border-radius:12px;flex:none;border:3px solid #fff}
+.ec-fund p,.founder p{margin:0 0 6px;text-align:left;hyphens:none}
+.ec-fund .n{font-size:19px;font-weight:800;color:var(--sbb-navy)}
+@media(max-width:560px){.founder,.ec-fund{flex-direction:column;text-align:center}
+.ec-fund p,.founder p{text-align:center}
+}
+/* grelha "O que oferecemos" (igual ao ENCORP) */
+.ec-ins{max-width:960px;margin:0 auto}
+.ec-ins .lead{text-align:center;max-width:720px;margin:0 auto 18px;font-size:18px}
+.ec-ins-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0 22px}
+.ec-ins-c{background:#fff;border:1px solid var(--sbb-line);border-radius:14px;padding:16px;text-align:left}
+.ec-ins-c b{display:block;color:var(--sbb-navy);margin-bottom:4px}
+.ec-ins-c span,.ec-ins-c p{font-size:15px;line-height:1.55;color:#34455f;margin:0;hyphens:none;text-align:left}
+.ec-ins-i{font-size:28px;display:block;margin-bottom:6px}
+.ec-ins-t{max-width:760px;margin:0 auto 14px;text-align:left;hyphens:none}
+.ec-ins-t.c{text-align:center}
+.ec-ins-b{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+@media(max-width:520px){
+header.site .bar{padding:12px 12px 10px!important}
+header.site .bar .lang-sw{position:static;transform:none;margin-top:6px}
+header.site .brand span{font-size:17px}
+}
+/* APP (body.is-app) — só a "casca"; o papel do CV não é tocado */
+body.is-app{
+  --ap-navy:#0b1a33;--ap-navy-d:#0b1a33;--ap-navy-m:#0a1850;
+  --ap-gold:#dfe6f0;--ap-gold-l:#0148E0;--ap-lt:#ffffff;
+  background:#fff;color:var(--sbb-text);font-family:var(--fonte-texto)
+}
+body.is-app .app{background:#fff}
+body.is-app .topbar{background:var(--sbb-navy)!important;background-image:none!important;border-bottom:0}
+body.is-app .tb-btn{background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:4px}
+body.is-app .tb-brand{color:#fff!important;font-weight:800;letter-spacing:.5px}
+body.is-app .tb-sub{color:#c9d6ee!important;font-weight:600}
+body.is-app .lang-sw{border-radius:4px;background:transparent;border:1px solid rgba(255,255,255,.35)}
+body.is-app .lang-sw button{border-radius:3px!important;color:#fff!important}
+body.is-app .lang-sw button.on,body.is-app .lang-sw button[aria-pressed="true"],body.is-app .lang-sw button.active{background:#fff!important;color:var(--sbb-navy)!important}
+body.is-app .section-card,body.is-app :is(.pg-card,.pg-link,.tip-group,.act-group,.pk-mini,.logo-mini,.apoio-box,.modal-content){background:#fff;border:1px solid var(--sbb-line)!important;border-radius:14px}
+body.is-app .section-card{border-bottom-width:1px!important}
+body.is-app .section-card:hover,body.is-app :is(.act-btn,.pk-ver,.pk-th):hover{border-color:var(--sbb-blue)!important;box-shadow:none}
+body.is-app .sc-icon{background:var(--sbb-soft);color:var(--sbb-navy);border:0}
+body.is-app :is(.pg-h,.pg-mv,.apoio){border-left-color:var(--sbb-gold)!important}
+body.is-app .pg-title{color:var(--sbb-navy);text-transform:uppercase;letter-spacing:.3px;font-weight:800;border-bottom:1px solid var(--sbb-line)}
+body.is-app .bottom-nav{border-top:1px solid var(--sbb-line)}
+body.is-app .nav-btn.active{background:var(--sbb-navy)!important;color:#fff!important}
+body.is-app .nav-btn.active svg{filter:none}
+/* botões: planos e azuis, como no ENCORP */
+body.is-app :is(.btn-primary,.proj-bar .proj-main){background:var(--sbb-blue)!important;background-image:none!important;border:0!important;border-radius:3px;color:#fff!important;font-weight:800;letter-spacing:.2px;text-transform:uppercase}
+body.is-app :is(.btn-primary,.proj-bar .proj-main):hover{background:var(--sbb-navy2)!important;color:#fff!important}
+body.is-app :is(.btn:not(.btn-primary):not(.btn-danger):not(.btn-ghost):not(.btn-light-outline),.proj-bar button:not(.proj-main)){border:1px solid var(--sbb-navy);border-radius:3px;color:var(--sbb-navy);font-weight:700}
+body.is-app :is(.btn:not(.btn-primary):not(.btn-danger):not(.btn-ghost):not(.btn-light-outline),.proj-bar button:not(.proj-main)):hover{background:var(--sbb-soft)}
+body.is-app :is(.ver-btn.active,.pk-ver.active,.pk-th.active,.pv-m.active,.cor-btn[data-cor="padrao"].active,.chip-tab.active){background:var(--sbb-navy);border-color:var(--sbb-navy);color:#fff}
+body.is-app :is(.ver-btn.active,.pk-ver.active,.pk-th.active,.pv-m.active) :is(b,span,small,div){color:#fff}
+body.is-app :is(.pk-chk,.pv-m .pv-chk){background:var(--sbb-blue);color:#fff}
+body.is-app .field :is(input,select,textarea):focus{border-color:var(--sbb-blue);box-shadow:0 0 0 3px rgba(1,72,224,.18)}
+body.is-app .footer-brand .b2{color:var(--sbb-blue)}
+body.is-app .app-footer{border-top:1px solid var(--sbb-line)}
+/* cartão do fundador (splash) — azul-marinho em vez do azul antigo */
+.founder-splash-card{border-radius:14px}
+.fs-head{background:var(--sbb-navy)!important}
+.fs-btn{border-radius:3px!important;text-transform:uppercase;font-weight:800!important;letter-spacing:.2px}
+.fs-btn.primary{background:var(--sbb-blue)!important;border:0!important}
+.fs-btn.ghost{background:#fff!important;color:var(--sbb-navy)!important;border:1px solid var(--sbb-navy)!important}
+/* sem modo escuro: o ENCORP é sempre claro */
+@media(prefers-color-scheme:dark){:root{color-scheme:light}
+body:not(.is-app){background:#fff!important;color:var(--sbb-text)}
+.card,.title,.links a.row,figure,.toc,.keybox,.author,.social-list a{background:#fff!important}
+
+}
+/* página Apoiar (igual à do ENCORP) */
+.ap-wrap{max-width:720px;margin:0 auto;padding:6px 12px 28px;text-align:center}
+.ap-lead{font-size:15px;line-height:1.6;margin:8px 0 14px}
+.ap-msg{background:#fff;border:1px solid var(--sbb-line);border-left:4px solid var(--sbb-gold);border-radius:14px;padding:14px 16px;text-align:left;font-size:14px;line-height:1.7}
+.ap-msg p{margin:0 0 10px;hyphens:none}
+.ap-msg p:last-child{margin:0}
+.ap-g{display:grid;gap:12px;margin:12px 0}
+.ap-c{background:#fff;border:1px solid var(--sbb-line);border-radius:14px;padding:14px 16px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ap-c b{display:block;color:var(--sbb-navy);font-size:15px}
+.ap-i{font-size:20px;margin-right:6px}
+.ap-r{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--sbb-muted);margin-top:2px}
+.ap-n{font-size:19px;font-weight:800;letter-spacing:.3px;overflow-wrap:anywhere;color:var(--sbb-navy);margin-top:2px}
+.ap-cp{border:2px solid var(--sbb-navy);background:transparent;color:var(--sbb-navy);font-weight:800;border-radius:3px;padding:9px 16px;cursor:pointer;text-transform:uppercase;font-size:12px;letter-spacing:.4px;font-family:inherit}
+.ap-cp:hover{background:var(--sbb-navy);color:#fff}
+.ap-tit{background:#e7ecf4;border-radius:14px;padding:12px 16px;margin:6px 0 10px}
+.ap-tit span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--sbb-muted)}
+.ap-tit b{font-size:17px;color:var(--sbb-navy)}
+.ap-nota{font-size:12.5px;color:var(--sbb-muted);margin:6px 0 0}
+.ap-wrap .ap-lead{text-align:center!important;hyphens:none}
+.ap-wrap .ap-msg,.ap-wrap .ap-msg p{text-align:left!important;hyphens:none}
+/* alinhamentos (vencem o "justify !important" de extras.css) */
+html body:not(.is-app) main .wrap.wrap.wrap :is(h1,h2,.title p,.ec-ins .lead,.ap-lead,.ec-ins-t.c){text-align:center!important;text-align-last:center!important}
+html body:not(.is-app) main .wrap.wrap.wrap .ec-fund{text-align:left}
+/* menu quebra em linhas no telemóvel (como no ENCORP) */
+@media(max-width:700px){header.site nav.main{flex-wrap:wrap;justify-content:center;overflow:visible}
+header.site nav.main a{padding:13px .7em!important}
+html body:not(.is-app) main .wrap.wrap.wrap .ec-fund{flex-direction:column;text-align:center}
+html body:not(.is-app) main .wrap.wrap.wrap .ec-fund p{text-align:center!important;text-align-last:center!important}
+
+}
+@media(max-width:700px){html body:not(.is-app) main .wrap.wrap.wrap .ec-fund.ec-fund p{text-align:center!important;text-align-last:center!important}
+}
+.hero{margin:0 0 10px}
+body.is-app :is(.sc-label,.pg-link b,.modal-subtitle,.footer-tagline){color:var(--sbb-navy)}
+
+
+/* blocos de anúncio: sem espaço vazio enquanto não há anúncio, com rótulo */
+.adslot{margin:24px 0;text-align:center;min-height:0}
+.adslot:empty{display:none}
+.adslot:not(:empty)::before{content:"Publicidade";display:block;margin-bottom:6px;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--sbb-muted)}
+
+/* rodapé: mesmos valores do sbb.css do ENCORP */
+html body:not(.is-app) footer.site{background:#fff!important;color:var(--sbb-text)!important;border:0!important;border-top:48px solid var(--sbb-navy)!important;margin-top:40px;padding:0!important;text-align:left}
+footer.site .sbb-ft{max-width:var(--sbb-w);margin:0 auto;padding:36px 20px 8px}
+footer.site .sbb-ft-logo{text-align:center;margin-bottom:26px}
+footer.site .sbb-ft-logo img{height:64px;width:auto;border-radius:0;background:transparent}
+footer.site .sbb-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px}
+footer.site .sbb-cols h4{margin:0 0 12px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--sbb-navy)}
+footer.site .sbb-cols a{display:block;padding:4px 0;font-size:14px;line-height:1.35;color:#222!important;text-decoration:none;font-weight:400;text-align:left}
+footer.site .sbb-cols a::before{content:"// ";color:var(--sbb-muted)}
+footer.site .sbb-cols a:hover{color:var(--sbb-blue)!important}
+footer.site .sbb-ft-note{max-width:var(--sbb-w);margin:0 auto;padding:12px 20px 30px;font-size:12.5px;color:var(--sbb-muted);line-height:1.7;border-top:1px solid var(--sbb-line)}
+footer.site .sbb-ft-note p{margin:4px 0;font-size:12.5px;color:var(--sbb-muted)!important}
+html body:not(.is-app) footer.site .sbb-cols :is(h4,a,div){text-align:left!important;text-align-last:left!important}
+html body:not(.is-app) footer.site .sbb-ft-note,html body:not(.is-app) footer.site .sbb-ft-note p{text-align:center!important;text-align-last:center!important}
+@media(max-width:899px){footer.site .sbb-cols{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  html body:not(.is-app) footer.site{border-top-width:32px!important}
+  footer.site .sbb-ft{padding:28px 16px 6px}
+  footer.site .sbb-ft-logo img{height:72px}
+  footer.site .sbb-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  footer.site .sbb-cols h4{font-size:13.5px;margin-bottom:8px;overflow-wrap:anywhere}
+  footer.site .sbb-cols a{font-size:13px;padding:5px 0;overflow-wrap:anywhere}
+  footer.site .sbb-ft-note{padding:14px 16px 28px;font-size:12px}
+}
+@media(max-width:320px){footer.site .sbb-cols{grid-template-columns:1fr}}
+
+/* tamanho de letra: mesma escada de zoom do ENCORP nas páginas do site (a app não muda) */
+body:not(.is-app){zoom:1!important}
+@media(min-width:900px){html:has(body:not(.is-app)){zoom:1.15}}
+@media(min-width:1200px){html:has(body:not(.is-app)){zoom:1.25}}
+@media(min-width:1600px){html:has(body:not(.is-app)){zoom:1.4}}
+@media(min-width:1920px){html:has(body:not(.is-app)){zoom:1.75}}
+@media(min-width:2560px){html:has(body:not(.is-app)){zoom:2.3}}
+@media(min-width:3600px){html:has(body:not(.is-app)){zoom:3.2}}
+
+html body:not(.is-app) footer.site .sbb-ft-note p{hyphens:none!important;-webkit-hyphens:none!important}
+footer.site .sbb-share{margin:12px 0 0!important}
+footer.site .sbb-share button{background:none;border:0;padding:6px;color:#aab4c5;cursor:pointer;line-height:0}
+footer.site .sbb-share button:hover{color:var(--sbb-blue)}
+
+/* rodapé da app: igual ao .sbb-footer do ENCORP */
+body.is-app .sbb-app-ft{border-top:0;margin:64px 0 0;padding:0;text-align:left}
+body.is-app .sbb-app-ft .sbb-ft-bar{height:48px;background:var(--sbb-navy)}
+body.is-app .sbb-app-ft .sbb-ft-in{max-width:var(--sbb-w);margin:0 auto;padding:36px 20px 10px}
+body.is-app .sbb-app-ft .sbb-ft-logo{text-align:center;margin-bottom:22px}
+body.is-app .sbb-app-ft .sbb-ft-logo img{height:72px;width:auto;border-radius:0}
+body.is-app .sbb-app-ft .social-row{gap:22px;margin:0 0 30px}
+body.is-app .sbb-app-ft .social-btn{width:auto;height:auto;border-radius:0;background:transparent;color:var(--sbb-navy)}
+body.is-app .sbb-app-ft .social-btn svg{width:32px;height:32px}
+body.is-app .sbb-app-ft .sbb-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px}
+body.is-app .sbb-app-ft .sbb-cols h4{margin:0 0 12px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--sbb-navy)}
+body.is-app .sbb-app-ft .sbb-cols :is(a,button){display:block;padding:4px 0;font:inherit;font-size:14px;line-height:1.35;color:#222;text-decoration:none;background:none;border:0;text-align:left;cursor:pointer}
+body.is-app .sbb-app-ft .sbb-cols :is(a,button)::before{content:"// ";color:var(--sbb-muted)}
+body.is-app .sbb-app-ft .sbb-cols :is(a,button):hover{color:var(--sbb-blue)}
+body.is-app .sbb-app-ft .sbb-share{text-align:center;margin:18px 0 0}
+body.is-app .sbb-app-ft .sbb-share button{background:none;border:0;padding:6px;color:#aab4c5;cursor:pointer;line-height:0}
+body.is-app .sbb-app-ft .sbb-ft-note{max-width:var(--sbb-w);margin:0 auto;padding:12px 20px 34px;text-align:center;font-size:12.5px;color:var(--sbb-muted);border-top:1px solid var(--sbb-line)}
+body.is-app .sbb-app-ft .sbb-ft-note p{margin:4px 0;font-size:12.5px;color:var(--sbb-muted)}
+@media(max-width:899px){body.is-app .sbb-app-ft .sbb-cols{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  body.is-app .sbb-app-ft .sbb-ft-bar{height:32px}
+  body.is-app .sbb-app-ft .sbb-ft-in{padding:28px 16px 6px}
+  body.is-app .sbb-app-ft .sbb-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  body.is-app .sbb-app-ft .sbb-cols h4{font-size:13.5px;margin-bottom:8px}
+  body.is-app .sbb-app-ft .sbb-cols :is(a,button){font-size:13px;padding:5px 0;overflow-wrap:anywhere}
+  body.is-app .sbb-app-ft .sbb-ft-note{padding:14px 16px 28px;font-size:12px}
+}
+body.is-app .sbb-app-ft .social-btn{border:0!important;outline:0}
+body.is-app .sbb-app-ft .sbb-ft-note,body.is-app .sbb-app-ft .sbb-ft-note p{text-align:center!important;text-align-last:center!important;hyphens:none!important}
+
+/* home em computador: uma coluna, na mesma ordem do telemóvel */
+@media(min-width:1100px){
+  body.is-app .view-home{display:block;max-width:980px;margin:0 auto}
+  body.is-app .view-home .home-left{position:static;top:auto}
+  body.is-app .view-home .home-right{margin-top:4px}
+  body.is-app .view-home .section-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  body.is-app .view-home .app-footer{max-width:none;margin-top:44px}
+}
+/* títulos das secções em azul-marinho (a regra de extras.css tinha mais especificidade) */
+body.is-app .section-card .sc-label.sc-label{color:var(--sbb-navy)}
+
+/* seletor Currículo/Carta e menu inferior: planos, sem degradé nem sombra */
+body.is-app .home-seg{background:var(--sbb-navy);background-image:none;border:0}
+body.is-app .home-seg button.on{background:var(--sbb-blue)!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+body.is-app .nav-btn.active{background:var(--sbb-navy)!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+body.is-app :is(.act-btn.main,.act-btn){box-shadow:none}
+
+/* seletor PT/EN: à direita no computador, por baixo da marca no telemóvel */
+@media(min-width:521px){html body header.site .bar .lang-sw{position:absolute!important;right:14px;top:50%;transform:translateY(-50%);margin:0!important}}
+@media(max-width:520px){html body header.site .bar .lang-sw{position:static!important;transform:none;margin:6px 0 0!important}}
+
+/* instalar app (PWA) */
+html.pwa-installed [data-pwa-install]{display:none!important}
+header.site nav.main a.pwa-nav{display:inline-flex;align-items:center;gap:6px;background:var(--sbb-blue)!important;border-radius:3px!important;margin:7px 4px;padding:9px 14px!important}
+header.site nav.main a.pwa-nav:hover{background:var(--sbb-navy2)!important}
+header.site nav.main a.pwa-nav svg{flex:none}
+.pwa-modal{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,26,51,.62)}
+.pwa-card{width:100%;max-width:460px;max-height:90vh;overflow:auto;background:#fff;color:var(--sbb-text);border:1px solid var(--sbb-line);border-radius:14px;padding:22px 20px;font-family:var(--fonte-texto);text-align:left}
+.pwa-card h2{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--sbb-navy);text-transform:uppercase;letter-spacing:.3px;text-align:left}
+.pwa-lead{margin:0 0 14px;color:var(--sbb-muted);font-size:15px;line-height:1.5}
+.pwa-steps{margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.55}
+.pwa-steps li{margin:0 0 8px}
+.pwa-note{margin:0 0 12px;padding:10px 12px;background:var(--sbb-soft);border-left:4px solid var(--sbb-gold);border-radius:6px;font-size:14px;line-height:1.5}
+.pwa-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.pwa-main,.pwa-alt{font:inherit;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.2px;border-radius:3px;padding:12px 20px;cursor:pointer}
+.pwa-main{background:var(--sbb-blue);color:#fff;border:0}
+.pwa-main:hover{background:var(--sbb-navy2)}
+.pwa-alt{background:#fff;color:var(--sbb-navy);border:1px solid var(--sbb-navy)}
+.pwa-pop{position:fixed;left:50%;z-index:99998;display:flex;align-items:stretch;transform:translate(-50%,20px);opacity:0;transition:opacity .3s,transform .3s;max-width:calc(100% - 24px)}
+.pwa-pop.on{opacity:1;transform:translate(-50%,0)}
+.pwa-pop-go{display:flex;align-items:center;gap:8px;background:var(--sbb-blue);color:#fff;border:0;border-radius:3px 0 0 3px;padding:13px 18px;font:inherit;font-size:14px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.pwa-pop-x{background:var(--sbb-navy);color:#fff;border:0;border-radius:0 3px 3px 0;padding:0 14px;font-size:20px;line-height:1;cursor:pointer}
+@media print{.pwa-modal,.pwa-pop{display:none!important}}
+
+/* v55: rodapé igual ao ENCORP, cartões compactos, vista vertical */
+.bf-socials{display:flex;justify-content:center;gap:44px;margin:0 0 30px}
+.bf-socials a{display:block;line-height:0;background:transparent}
+.bf-socials svg{width:34px;height:34px}
+html body .sbb-ft-logo img{height:120px!important;width:auto!important}
+html body.is-app .view-home{display:flex!important;flex-direction:column;align-items:stretch;max-width:980px;margin:0 auto}
+html body.is-app .view-home>*{width:100%}
+html body.is-app .view-home .home-left{position:static}
+html body.is-app .view-home .section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:700px){html body.is-app .view-home .section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body.is-app .section-card{display:flex;flex-direction:row;align-items:center;gap:8px;padding:10px;min-height:0;text-align:left}
+html body.is-app .section-card .sc-desc,html body.is-app .section-card .sc-optional{display:none}
+html body.is-app .section-card .sc-icon{width:34px;height:34px;flex:0 0 34px}
+html body.is-app .section-card .sc-icon svg{width:18px;height:18px}
+html body.is-app .section-card .sc-label{font-size:13.5px;line-height:1.25;min-width:0;padding-right:14px}
+html body.is-app .section-card .sc-check{width:16px;height:16px;font-size:10px;top:4px;right:4px}

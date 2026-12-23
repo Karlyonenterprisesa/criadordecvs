@@ -1,0 +1,25 @@
+CV Builder: colocar cada ficheiro na raiz do repositório, mantendo as pastas:
+
+404.html
+apoiar.html
+app.js
+apple-touch-icon.png
+brand.css
+carta-de-apresentacao.html
+contactos.html
+cookies.html
+dicas-de-carreira.html
+erros-no-curriculo.html
+favicon-32.png
+favicon.ico
+icon-192.png
+icon-512.png
+icon-80.png
+icon-maskable-192.png
+icon-maskable-512.png
+img/logo-adivision.webp
+preparar-entrevista.html
+privacidade.html
+sobre.html
+sw.js
+termos.html
