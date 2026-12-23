@@ -55,10 +55,10 @@ footer.site .foot-brands img{height:26px;width:auto;border-radius:6px;background
 /* ===== v25: seletor de idioma PT | EN em barra ===== */
 .lang-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28)}
 .lang-sw button,.tb-right .lang-sw button{width:auto !important;min-width:36px;height:28px !important;padding:0 10px;border:0 !important;border-radius:999px !important;background:transparent !important;color:#dfe9ff;font:800 11.5px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.06em;transition:background .18s,color .18s,box-shadow .18s}
-.lang-sw button.on{background:linear-gradient(180deg,#f0d58a,#e8a317) !important;color:#0a1630;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.lang-sw button:focus-visible{outline:2px solid #f0d58a;outline-offset:2px}
+.lang-sw button.on{background:linear-gradient(180deg,#173972,#173972) !important;color:#0a1630;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.lang-sw button:focus-visible{outline:2px solid #173972;outline-offset:2px}
 /* ===== v25: revisão total de cores (páginas do site) — azul-marinho, ouro e marfim ===== */
-:root{--pm-navy:#0a1630;--pm-navy2:#13285a;--pm-gold:#e8a317;--pm-gold-l:#f0d58a;--pm-ivory:#f6f3ec;--pm-ink:#14203a}
+:root{--pm-navy:#0a1630;--pm-navy2:#13285a;--pm-gold:#173972;--pm-gold-l:#173972;--pm-ivory:#f6f3ec;--pm-ink:#14203a}
 body:not(.is-app){background:linear-gradient(180deg,#f6f3ec,#eef2f9 320px) fixed;color:var(--pm-ink)}
 header.site{background:linear-gradient(120deg,#060e22,var(--pm-navy) 55%,var(--pm-navy2));border-bottom:2px solid var(--pm-gold);box-shadow:0 6px 22px rgba(6,14,34,.35)}
 header.site .brand span{color:#fff;letter-spacing:.02em}
@@ -107,23 +107,23 @@ footer.site .foot-brands img{height:34px;width:auto;border-radius:8px;background
 footer.site .foot-brands span{flex:1 1 100%;line-height:1.5;color:#c7d3ea}
 footer.site p{text-align:left !important}
 footer.site{position:relative}
-body.is-app{--ap-navy:#0f2547;--ap-navy-d:#0b1a33;--ap-navy-m:#153560;--ap-gold:#e8a317;--ap-gold-l:#f0d58a;--ap-lt:#dfe9ff}
+body.is-app{--ap-navy:#0f2547;--ap-navy-d:#0b1a33;--ap-navy-m:#153560;--ap-gold:#173972;--ap-gold-l:#173972;--ap-lt:#dfe9ff}
 /* cartões e caixas: contorno dourado */
 body.is-app :is(.section-card,.pg-card,.pg-link,.tip-group,.act-group,.pk-mini,.logo-mini,.chip-tab,.ver-btn,.cor-btn,.pk-ver,.pk-th,.pv-m,.apoio-box){border-color:var(--ap-gold)}
 body.is-app :is(.section-card,.pg-card,.tip-group,.act-group,.pk-ver,.pk-th,.pv-m){border-width:1.5px}
 body.is-app .section-card{border-bottom-width:3px}
-body.is-app .section-card:hover,body.is-app :is(.act-btn,.pk-ver,.pk-th):hover{border-color:var(--ap-gold-l);box-shadow:0 6px 18px rgba(201,162,74,.28)}
+body.is-app .section-card:hover,body.is-app :is(.act-btn,.pk-ver,.pk-th):hover{border-color:var(--ap-gold-l);box-shadow:0 6px 18px rgba(23,57,114,.28)}
 body.is-app .bottom-nav{border-top:2px solid var(--ap-gold)}
 body.is-app :is(.pg-h,.pg-mv,.apoio){border-left-color:var(--ap-gold)}
 body.is-app .pk-h::before{background:var(--ap-gold)}
 body.is-app .tip-list li::before{background:var(--ap-gold)}
-body.is-app .field :is(input,select,textarea):focus{border-color:var(--ap-gold);box-shadow:0 0 0 3px rgba(201,162,74,.25)}
+body.is-app .field :is(input,select,textarea):focus{border-color:var(--ap-gold);box-shadow:0 0 0 3px rgba(23,57,114,.25)}
 /* botões principais: azul-marinho do cabeçalho, contorno dourado, letra azul clara */
 body.is-app :is(.btn-primary,.proj-bar .proj-main){background:linear-gradient(120deg,var(--ap-navy-d),var(--ap-navy) 80%);border:1.5px solid var(--ap-gold);color:var(--ap-lt)}
 body.is-app :is(.btn-primary,.proj-bar .proj-main):hover{background:linear-gradient(120deg,var(--ap-navy),var(--ap-navy-m));border-color:var(--ap-gold-l);color:#fff}
 /* botões neutros (ex.: Abrir projecto): contorno dourado */
 body.is-app :is(.btn:not(.btn-primary):not(.btn-danger):not(.btn-ghost):not(.btn-light-outline),.proj-bar button:not(.proj-main)){border:1.5px solid var(--ap-gold);color:var(--ap-navy)}
-body.is-app :is(.btn:not(.btn-primary):not(.btn-danger):not(.btn-ghost):not(.btn-light-outline),.proj-bar button:not(.proj-main)):hover{background:#fbf6e8}
+body.is-app :is(.btn:not(.btn-primary):not(.btn-danger):not(.btn-ghost):not(.btn-light-outline),.proj-bar button:not(.proj-main)):hover{background:#e9effa}
 /* seleccionados / activos: azul-marinho com letra azul clara */
 body.is-app :is(.ver-btn.active,.pk-ver.active,.pk-th.active,.pv-m.active,.cor-btn[data-cor="padrao"].active,.chip-tab.active){background:linear-gradient(120deg,var(--ap-navy-d),var(--ap-navy));border-color:var(--ap-gold);color:var(--ap-lt)}
 body.is-app :is(.ver-btn.active,.pk-ver.active,.pk-th.active,.pv-m.active) :is(b,span,small,div){color:var(--ap-lt)}
@@ -172,7 +172,7 @@ footer.site .foot-copy{margin:0;font-size:12.5px;color:#aebcd8}
 .pg-title,body.is-app .pg-title{border-bottom:0 !important;padding-bottom:0 !important}
 /* v33: ícones das redes sociais com as cores originais das marcas (fundo branco) */
 body.is-app .social-btn,body.is-app .social-btn:hover{background:#fff !important;border:1.5px solid var(--ap-gold) !important;color:inherit}
-body.is-app .social-btn:hover{box-shadow:0 4px 12px rgba(201,162,74,.35)}
+body.is-app .social-btn:hover{box-shadow:0 4px 12px rgba(23,57,114,.35)}
 body.is-app .social-btn svg{width:26px;height:26px}
 body.is-app .pg-ico.pg-brand{background:#fff !important;background-image:none !important;border:1.5px solid var(--ap-gold) !important}
 .pg-ico.pg-brand svg{width:24px;height:24px}
