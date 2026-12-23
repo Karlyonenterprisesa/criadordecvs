@@ -265,21 +265,21 @@ function render(){
   if(currentView==="home"){
     topbar.innerHTML = `
       <div class="topbar-left"><button class="tb-btn" id="tbBrand" aria-label="Sobre a Adivision"><img src="${BRAND_ICON_URI}" alt="Adivision"></button></div>
-      <div class="tb-center"><span class="tb-brand">ADIVISION TECH</span><span class="tb-sub">Criador de CV &amp; Carta de Apresentação</span></div>
+      <div class="tb-center"><span class="tb-brand">CRIADOR DE CURRICULUM VITAE</span><span class="tb-sub">Criador de CV &amp; Carta de Apresentação</span></div>
       <button class="tb-btn" id="tbTips" aria-label="Menu">${ICON_HAMBURGER}</button>`;
   } else {
     topbar.innerHTML = `
       <div class="topbar-left">
         <button class="tb-btn" id="tbLeft" aria-label="Voltar">${ICON_BACK}</button>
       </div>
-      <div class="tb-center"><span class="tb-brand">ADIVISION TECH</span><span class="tb-sub">Criador de CV &amp; Carta de Apresentação</span></div>
+      <div class="tb-center"><span class="tb-brand">CRIADOR DE CURRICULUM VITAE</span><span class="tb-sub">Criador de CV &amp; Carta de Apresentação</span></div>
       <button class="tb-btn" id="tbTips" aria-label="Menu">${ICON_HAMBURGER}</button>`;
   }
   if(document.getElementById("tbLeft")){
     document.getElementById("tbLeft").addEventListener("click", ()=>{ currentView="home"; render(); });
   }
   if(document.getElementById("tbBrand")){
-    document.getElementById("tbBrand").addEventListener("click", ()=>{ openFounderSplash(); });
+    document.getElementById("tbBrand").addEventListener("click", ()=>{ currentView="home"; render(); });
   }
   document.getElementById("tbTips").addEventListener("click", ()=>{ openMenu(); });
 
@@ -310,7 +310,7 @@ function renderHomeView(){
   const done = required.filter(s=>isFilled(s.id)).length;
   let html = `
   <div class="home-left">
-  <img class="home-banner" src="/img/banner-cv-builder.webp" width="1800" height="600" alt="Adivision Tech — Crie o seu Curriculum Vitae de forma simples e profissional" decoding="async" fetchpriority="high" alt="Adivision Tech">
+  <div class="hb" role="img" aria-label="Criador de Curriculum Vitae: crie o seu currículo vitae e carta de apresentação"><div><p class="hb-t">Crie o seu currículo e a sua carta de apresentação</p><p class="hb-s">Cinco modelos em A4, prontos para PDF, mesmo sem Internet.</p></div><div class="hb-art" aria-hidden="true"><i></i><i></i></div></div>
   ${projBar()}
   ${homeActions()}
   </div>
@@ -330,7 +330,7 @@ function renderHomeView(){
   <div class="app-footer sbb-app-ft">
     <div class="sbb-ft-bar"></div>
     <div class="sbb-ft-in">
-      <div class="sbb-ft-logo"><img src="/img/logo-adivision.webp" alt="Adivision Tech"  loading="lazy"></div>
+      <div class="sbb-ft-logo"><img src="/img/logo-adivision.webp" alt="Criador de Curriculum Vitae"  loading="lazy"></div>
       <div class="bf-socials">
       <a href="https://youtube.com/@alcarteldigitalvision" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.02 3.02 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.02 3.02 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.02 3.02 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.02 3.02 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814M9.545 15.568V8.432L15.818 12z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12z"/></svg></a>
       <a href="https://tiktok.com/@alcarteloficialmoz" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><g transform="translate(1.6 1.6) scale(.867)"><path fill="#25F4EE" transform="translate(-.9 -.7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/><path fill="#FE2C55" transform="translate(.9 .7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/><path fill="#000" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/></g></svg></a>
@@ -1290,7 +1290,7 @@ function renderCvListSection(title, iconName, items, mapFn){
 /* ---------------- VERSÕES (A · Executivo, B · Clássico, C · Corporativo) ---------------- */
 const PH_TXT={"Perfil Profissional":"Escreva aqui um resumo do seu perfil profissional.","Dados Pessoais":"Residência, telefone, e-mail, LinkedIn / Website, data de nascimento e nacionalidade.","Perfil":"Escreva aqui um resumo do seu perfil profissional.","Formação Académica":"Curso, instituição, período e descrição.","Certificações":"Cursos e certificados: instituição, ano e descrição.","Experiência Profissional":"Cargo, instituição, período e descrição das funções.","Habilidades":"Adicione as suas habilidades.","Idiomas":"Idioma e nível.","Referências":"Nome, cargo e contacto."};
 const PH_CONTACTS=[["pin","Residência"],["phone","Telefone"],["mail","E-mail"],["link","LinkedIn / Website"]];
-const VERSIONS=[{id:"A",nome:"Executivo"},{id:"B",nome:"Tradicional"}];
+const VERSIONS=[{id:"A",nome:"Executivo"},{id:"B",nome:"Tradicional"},{id:"M",nome:"Moderno"},{id:"E",nome:"Europeu"},{id:"I",nome:"Internacional"}];
 const TEMAS=[
   ["tricolor","Vermelho · Branco · Preto",["#ffffff","#ff1a1a","#0a0a0a"],"#0a0a0a","#ff1a1a"],
   ["brancovermelho","Vermelho · Branco",["#e10b17","#ffffff"],"#e10b17","#9e0710"],
@@ -1299,7 +1299,7 @@ const TEMAS=[
   ["azulbranco","Azul escuro · Branco",["#0b1d66","#ffffff"],"#0b1d66","#2a4396"]
 ];
 function curTema(){const c=state.ui&&state.ui.cor;const m={relevo:"tricolor",preto:"pretobranco",azulvermelho:"azulbranco",todas:"brancovermelho"};const k=m[c]||c;return TEMAS.some(t=>t[0]===k)?k:"tricolor";}
-function curVer(){const v=state.ui&&state.ui.version;return (v==="B"||v==="C"||v==="S")?"B":"A";}
+function curVer(){const v=state.ui&&state.ui.version;if(v==="M"||v==="E"||v==="I") return v; return (v==="B"||v==="C"||v==="S")?"B":"A";}
 function temaNome(c){return (TEMAS.find(t=>t[0]===c)||TEMAS[0])[1];}
 function versionPicker(compact){
   const cur=curVer(), cor=curTema(); const T=TEMAS.find(t=>t[0]===cor)||TEMAS[0];
@@ -1367,10 +1367,10 @@ function letterCore(toWord){
   const to=[c.destinatarioEmpresa,c.destinatarioDepartamento].filter(Boolean);
   let h=`<div class="l-meta"><div>${cd?esc(cd):'<span class="ph">Cidade, data</span>'}</div><div>${toWord}</div><div class="strong">${c.destinatarioDepartamento?esc(tx(c.destinatarioDepartamento)):'<span class="ph">Departamento destinatário</span>'}</div><div>${c.destinatarioEmpresa?esc(c.destinatarioEmpresa):'<span class="ph">Empresa / Instituição destinatária</span>'}</div></div>`;
   h+=`<div class="l-subj">${EN()?"Subject":"Assunto"}: ${c.assunto?esc(tx(c.assunto)):'<span class="ph">Indique o assunto da carta</span>'}</div>`;
-  h+=`<div class="l-greet">Prezados Senhores,</div>`;
+  h+=`<div class="l-greet">${EN()?"Dear Sir or Madam,":"Prezados Senhores,"}</div>`;
   if(c.corpo&&c.corpo.trim()) c.corpo.split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean).forEach(t=>{h+=`<p>${esc(tx(t)).replace(/\n/g,"<br>")}</p>`;});
   if(!(c.corpo&&c.corpo.trim())) h+=`<p class="ph">Escreva aqui o corpo da carta: motivação, experiência e o que pode contribuir.</p>`;
-  h+=`<div class="l-close">Com os melhores cumprimentos,</div>`;
+  h+=`<div class="l-close">${EN()?"Yours faithfully,":"Com os melhores cumprimentos,"}</div>`;
   h+=`<div class="l-name">${p.nome?esc(p.nome):'<span class="ph">Seu Nome Completo</span>'}</div>`;
   return h;
 }
@@ -1412,8 +1412,24 @@ function buildDoc(letter){
     cvBlocks().forEach(([t,items,fn])=>{h+=sec(t,entries(items,fn));});
     return h;
   };
+  const headN=`<div class="s-top-w"></div><div class="s-head"><div class="n-id">${v==="I"?"":photo("n-photo")}<div><div class="d-name">${nameC}</div><div class="d-role">${roleH}</div></div></div>${strip("n-band")}</div>`;
   let html;
-  {
+  if(v!=="A"&&v!=="B"){
+    if(letter) html=`${headN}<div class="l-wrap">${letterCore(EN()?"To":"Ao")}</div><div class="s-bar"></div>`;
+    else {
+      const list=a=>a.length?`<ul class="n-list">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
+      const blocks=cvBlocks().map(([t,items,fn])=>[t,sec(t,entries(items,fn)),items.length]);
+      const prof=sec("Perfil Profissional",state.profile?`<p>${esc(tx(state.profile))}</p>`:"");
+      let mid=blocks.map(b=>b[1]).join("");
+      if(v==="M"){
+        const ex=blocks.find(b=>/Experi/.test(b[0])), ed=blocks.find(b=>/Forma/.test(b[0]));
+        if(ex&&ed&&ex[2]<=3&&ed[2]<=3) mid=`<div class="sec pair"><div>${ex[1]}</div><div>${ed[1]}</div></div>`+blocks.filter(b=>b!==ex&&b!==ed).map(b=>b[1]).join("");
+      }
+      const pd=pi.filter(x=>x[2]).map(x=>esc(x[1]));
+      html=`${headN}<div class="s-body">${prof}${v==="I"?"":sec("Dados Pessoais",list(pd))}${mid}${sec("Habilidades",list(state.skills.map(k=>esc(tx(k.nome)))))}${sec("Idiomas",list(state.languages.map(l=>esc(tx(l.idioma))+" — <b>"+esc(lvlT(l.nivel))+"</b>")))}${pf?sec("Portfólio",pf):""}${sec("Referências",refs)}</div><div class="s-bar"></div>`;
+    }
+  }
+  else {
     if(letter){
       html=`${v==="A"?headA:headC}<div class="l-wrap">${letterCore(EN()?"To":"Ao")}</div>${foot()}`;
     } else {
@@ -1423,7 +1439,7 @@ function buildDoc(letter){
       html=`${v==="A"?headA:headC}<div class="s-body">${dp}${main()}${sec("Habilidades",mk(state.skills.map(k=>["f-sk",esc(tx(k.nome))])))}${sec("Idiomas",mk(state.languages.map(l=>["f-lg",esc(tx(l.idioma))+" — <b>"+esc(lvlT(l.nivel))+"</b>"])))}${pf?sec("Portfólio",pf):""}${sec("Referências",refs)}</div><div class="s-bar"></div>`;
     }
   }
-  setPage("t-sem"+(v==="A"?" has-foto":"")+(letter?" is-letter":""),html);
+  setPage("t-sem v-"+v+(v==="A"?" has-foto":"")+(letter?" is-letter":""),html);
 }
 
 /* ---------------- PAGE FIT (auto-scale to <=3 A4 pages, then fit to mobile width) ---------------- */
@@ -1507,7 +1523,7 @@ function fitToPages(){
    necessita de ligação à Internet nem de bibliotecas externas. O título do
    documento é ajustado para sugerir um nome de ficheiro claro (CV ou Carta). */
 function shareApp(){
-  const data={title:document.title,text:"Crie o seu CV e carta de apresentação — Adivision Tech",url:location.href};
+  const data={title:document.title,text:"Crie o seu CV e carta de apresentação — Criador de Curriculum Vitae",url:location.href};
   if(navigator.share){ navigator.share(data).catch(()=>{}); return; }
   const t=data.url; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>toast("Ligação copiada.")).catch(()=>toast(t)); } else toast(t);
 }
@@ -1545,27 +1561,6 @@ window.addEventListener("beforeprint", ()=>{ if(currentView!=="preview"){ curren
 window.addEventListener("afterprint", ()=>{ window._cvPrinting=false; if(currentView==="preview") fitToPages(); });
 function cvPrintPrep(){ const pg=document.getElementById("cvPage"); if(!pg||!pg._src||/is-letter/.test(pg.className)) return; window._cvPrinting=true; pg.style.transform="none"; cvLayout(pg,true); }
 
-/* ---------- CARD DO FUNDADOR (abre ao iniciar, fecha sozinho em 15 s) ---------- */
-const founderSplash = document.getElementById("founderSplash");
-let founderTimer = null;
-function openFounderSplash(auto){
-  founderSplash.classList.add("open");
-  if(founderTimer) clearTimeout(founderTimer);
-  if(auto) founderTimer = setTimeout(closeFounderSplash, 15000);
-}
-function closeFounderSplash(){
-  setTimeout(backupReminder,800);
-  founderSplash.classList.remove("open");
-  if(founderTimer){ clearTimeout(founderTimer); founderTimer=null; }
-}
-function founderMore(){
-  closeFounderSplash();
-  currentView="about"; render(); window.scrollTo(0,0);
-  document.getElementById("appContent").scrollTop=0;
-}
-founderSplash.addEventListener("click", e=>{ if(e.target===founderSplash) closeFounderSplash(); });
-
-
 /* ---------------- PÁGINAS: SOBRE · PRIVACIDADE · CONTACTOS ---------------- */
 SOCIAL_ICONS.tiktok = `<svg viewBox="0 0 24 24" role="img" aria-hidden="true"><g transform="translate(1.6 1.6) scale(.867)"><path fill="#25F4EE" transform="translate(-.9 -.7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/><path fill="#FE2C55" transform="translate(.9 .7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/><path fill="#000" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07"/></g></svg>`;
 SOCIAL_LINKS.tiktok = "https://tiktok.com/@alcarteloficialmoz";
@@ -1575,13 +1570,9 @@ function pgItem(icon,t,d){return `<div class="pg-card pg-item"><span class="pg-i
 function socialRow(){return `<div class="social-row" style="margin:0;">${["instagram","facebook","youtube","tiktok"].map(k=>`<a class="social-btn" href="${SOCIAL_LINKS[k]}" target="_blank" rel="noopener" aria-label="${k}">${SOCIAL_ICONS[k]}</a>`).join("")}</div>`;}
 
 function renderAboutView(){
-  const sp = document.getElementById("founderSplash");
-  const head = sp.querySelector(".fs-head").outerHTML;
-  const body = sp.querySelector(".fs-body").cloneNode(true);
-  const act = body.querySelector(".fs-actions"); if(act) act.remove();
   return `
   <div class="pg-title">Sobre a Plataforma</div>
-  <div class="pg-card"><p><b>Adivision Tech</b> (Alcartel Digital Vision) é uma plataforma digital para construir, em poucos passos, um <b>Currículo Vitae</b> e uma <b>Carta de Apresentação</b> profissionais, em formato A4, prontos a guardar em PDF — tudo no próprio telemóvel, sem necessidade de Internet.</p>
+  <div class="pg-card"><p><b>Criador de Curriculum Vitae</b> (Alcartel Digital Vision) é uma plataforma digital para construir, em poucos passos, um <b>Currículo Vitae</b> e uma <b>Carta de Apresentação</b> profissionais, em formato A4, prontos a guardar em PDF — tudo no próprio telemóvel, sem necessidade de Internet.</p>
   <p>Plataforma gratuita, pensada para quem procura emprego em Moçambique e fala português.</p>
   <div class="pg-quote">"Ferramentas que simplificam o processo, currículos que abrem portas."</div></div>
 
@@ -1593,7 +1584,7 @@ function renderAboutView(){
   <div class="pg-card"><p><b>Simplicidade</b> — tudo ao alcance de um toque.</p><p><b>Privacidade</b> — os seus dados ficam consigo, no seu dispositivo.</p><p><b>Acessibilidade</b> — funciona offline e em qualquer telemóvel.</p><p><b>Qualidade</b> — documentos limpos, legíveis e em formato A4.</p><p><b>Inovação</b> — melhoria contínua, com identidade moçambicana.</p></div>
 
   <div class="pg-h">O que oferecemos</div>
-  ${pgItem(ICONS.personal,"Dois modelos de CV","CV·A Executivo (com fotografia e barra lateral) e CV·B Tradicional (clássico, em coluna única).")}
+  ${pgItem(ICONS.personal,"Cinco modelos de CV","CV·A Executivo (com fotografia e barra lateral) e CV·B Tradicional (clássico, em coluna única).")}
   ${pgItem(ICONS.coverLetter,"Carta de Apresentação","Carta com o mesmo estilo visual do currículo e contactos no rodapé.")}
   ${pgItem(ICONS.skills,"Cores vivas e Relevo 3D","Azul, vermelho, verde, roxo, ciano, preto, combinações em preto · vermelho · branco e o tema Relevo 3D.")}
   ${pgItem(ICONS.profile,"A4 vertical, sem limite de páginas","O currículo cresce automaticamente para 2, 3 ou mais páginas A4, conforme a sua experiência.")}
@@ -1603,7 +1594,7 @@ function renderAboutView(){
   <div class="pg-h">Apoie o Projecto</div>
   <div class="pg-card apoio">
     <div class="apoio-t">Ajude-nos a continuar a crescer</div>
-    <p>O <b>Adivision Tech</b> é criado e mantido com dedicação para ajudar quem procura emprego a apresentar-se melhor. Manter, melhorar e lançar novas actualizações exige tempo e recursos.</p>
+    <p>O <b>Criador de Curriculum Vitae</b> é criado e mantido com dedicação para ajudar quem procura emprego a apresentar-se melhor. Manter, melhorar e lançar novas actualizações exige tempo e recursos.</p>
     <p>Se esta plataforma lhe tem sido útil, qualquer contribuição ajuda-nos a desenvolver novos modelos, novas funcionalidades e outros projectos. Cada gesto conta — obrigado por fazer parte desta caminhada.</p>
     <div class="apoio-box"><div class="apoio-lbl">Doação por e-Mola (Movitel)</div><div class="apoio-num">87 642 9153</div><button type="button" class="apoio-copy" onclick="copyEmola(this)">Copiar número</button></div>
     <p style="margin-top:10px">Também por transferência bancária — Millennium BIM: <b>264653347</b> · Standard Bank: <b>2010026182584</b>. Titular: <b>Sacaita Manuel Inácio</b>. <a href="/apoiar">Ver todos os dados</a></p>
@@ -1616,19 +1607,18 @@ function renderAboutView(){
 
   <div class="pg-h">Desenvolvido por</div>
   <div class="pg-card">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><img src="${BRAND_ICON_URI}" alt="Adivision" style="width:46px;height:46px;border-radius:50%;"><div><div style="font-weight:800;color:var(--navy-900);font-size:13px;">ALCARTEL DIGITAL VISION</div><div style="font-size:11px;color:var(--muted);">Adivision Tech</div></div></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><img src="${BRAND_ICON_URI}" alt="Adivision" style="width:46px;height:46px;border-radius:50%;"><div><div style="font-weight:800;color:var(--navy-900);font-size:13px;">ALCARTEL DIGITAL VISION</div><div style="font-size:11px;color:var(--muted);">Criador de Curriculum Vitae</div></div></div>
     <div style="display:flex;align-items:center;gap:10px;">${KLOGO(46)}<div><div style="font-weight:800;color:var(--navy-900);font-size:13px;">KARLYON ENTERPRISE S.A.</div><div style="font-size:11px;color:var(--muted);">Solutions Applied · Beira, Moçambique</div></div></div>
   </div>
 
   <div class="pg-h">Fundador &amp; CEO</div>
-  <div class="founder-inline">${head}<div class="fs-body">${body.innerHTML}</div></div>
   <div class="pg-tags" style="padding:0 0 14px;"><span>Enfermagem</span><span>Desenvolvimento Digital</span><span>Docência</span><span>Inovação em Saúde</span></div>`;
 }
 
 function renderPrivacyView(){
   return `
   <div class="pg-title">Política de Privacidade</div>
-  <div class="pg-card"><p><b>Adivision Tech — Protecção de Dados Pessoais</b></p><p>A aplicação, desenvolvida pela <b>Alcartel Digital Vision</b> e pela <b>Karlyon Enterprise S.A.</b>, respeita a sua privacidade. Esta página explica que dados utilizamos e como os protegemos.</p></div>
+  <div class="pg-card"><p><b>Criador de Curriculum Vitae — Protecção de Dados Pessoais</b></p><p>A aplicação, desenvolvida pela <b>Alcartel Digital Vision</b> e pela <b>Karlyon Enterprise S.A.</b>, respeita a sua privacidade. Esta página explica que dados utilizamos e como os protegemos.</p></div>
   <div class="pg-h">Dados que introduz</div>
   <div class="pg-card">Nome, profissão, contactos, fotografia, formação, experiência, habilidades, idiomas, referências e texto da carta de apresentação. Estes dados servem apenas para montar o seu currículo e a sua carta.</div>
   <div class="pg-h">Onde ficam guardados</div>
@@ -1646,22 +1636,18 @@ function renderPrivacyView(){
 }
 
 function renderContactsView(){
-  const sp = document.getElementById("founderSplash");
-  const photo = sp.querySelector(".fs-photo").src;
   return `
   <div class="pg-title">Contactos</div>
   <div class="pg-card">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"><img src="${photo}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #fff;box-shadow:0 1px 6px rgba(11,26,51,.25);"><div><div style="font-weight:800;color:var(--navy-900);font-size:13px;">Sacaita MONTGOMERY</div><div style="font-size:11px;color:var(--muted);">Fundador &amp; CEO · Alcartel Digital Vision | Karlyon Enterprise S.A.</div></div></div>
-    <div style="height:1px;background:var(--line);margin:10px 0;"></div>
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"><img src="${BRAND_ICON_URI}" alt="Alcartel Digital Vision" style="width:40px;height:40px;border-radius:50%;flex:0 0 auto;"><div><div style="font-weight:700;color:var(--navy-900);font-size:12px;">ALCARTEL DIGITAL VISION</div>
-    <div style="font-size:11.5px;color:var(--muted);">Desenvolvedor da plataforma Adivision Tech</div></div></div>
+    <div style="font-size:11.5px;color:var(--muted);">Desenvolvedor da plataforma Criador de Curriculum Vitae</div></div></div>
     <div style="display:flex;align-items:center;gap:10px;">${KLOGO(40)}<div><div style="font-weight:700;color:var(--navy-900);font-size:12px;">KARLYON ENTERPRISE S.A.</div>
     <div style="font-size:11.5px;color:var(--muted);">Solutions Applied · Beira, Sofala, Moçambique</div></div></div>
   </div>
   <div class="pg-h">Canais de Contacto</div>
   <a class="pg-link" href="mailto:digitalcartel@gmail.com"><span class="pg-ico">${ico("mail")}</span><span><small>E-mail</small><b>digitalcartel@gmail.com</b></span></a>
   <a class="pg-link" href="tel:+258821300088"><span class="pg-ico">${ico("phone")}</span><span><small>Telefone</small><b>+258 821300088</b></span></a>
-  <a class="pg-link" href="https://wa.me/258821300088?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20Adivision%20CV%20Builder" target="_blank" rel="noopener"><span class="pg-ico pg-brand">${SOCIAL_ICONS.whatsapp}</span><span><small>WhatsApp</small><b style="color:#128C7E;">+258 821300088</b></span></a>
+  <a class="pg-link" href="https://wa.me/258821300088?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20Criador%20de%20Curriculum%20Vitae" target="_blank" rel="noopener"><span class="pg-ico pg-brand">${SOCIAL_ICONS.whatsapp}</span><span><small>WhatsApp</small><b style="color:#128C7E;">+258 821300088</b></span></a>
   <a class="pg-link" href="https://sacaitami.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="pg-ico">${ico("globe")}</span><span><small>Website do fundador</small><b>sacaitami.vercel.app</b></span></a>
   <div class="pg-h">Redes Sociais</div>
   <div class="pg-card" style="text-align:center;"><div style="font-weight:700;color:var(--navy-900);margin-bottom:12px;">Siga Alcartel Digital Vision</div>${socialRow()}</div>`;
@@ -1686,7 +1672,7 @@ function copyEmola(btn){
 function renderCookiesView(){
   return `
   <div class="pg-title">Política de Cookies</div>
-  <div class="pg-card">Os cookies são pequenos ficheiros guardados no seu dispositivo. Esta página explica o que o <b>Adivision Tech</b> guarda no seu telemóvel e porquê.</div>
+  <div class="pg-card">Os cookies são pequenos ficheiros guardados no seu dispositivo. Esta página explica o que o <b>Criador de Curriculum Vitae</b> guarda no seu telemóvel e porquê.</div>
   <div class="pg-h">Sem cookies de rastreio</div>
   <div class="pg-card">A aplicação de criação do CV <b>não usa</b> cookies de medição, de publicidade nem de perfis. As páginas de conteúdo do site (Dicas de Carreira e guias) podem mostrar anúncios do Google AdSense, <b>só depois de aceitar</b> o aviso de cookies. Veja a política completa em <a href="cookies" style="color:var(--blue-600);font-weight:700;">cookies</a>.</div>
   <div class="pg-h">Armazenamento local</div>
@@ -1699,7 +1685,7 @@ function renderCookiesView(){
 function renderTermsView(){
   return `
   <div class="pg-title">Termos de Uso</div>
-  <div class="pg-card">Ao utilizar o <b>Adivision Tech</b>, desenvolvido pela <b>Alcartel Digital Vision</b> (Karlyon Enterprise S.A.), concorda com os termos abaixo.</div>
+  <div class="pg-card">Ao utilizar o <b>Criador de Curriculum Vitae</b>, desenvolvido pela <b>Alcartel Digital Vision</b> (Karlyon Enterprise S.A.), concorda com os termos abaixo.</div>
   <div class="pg-h">Utilização</div>
   <div class="pg-card">Recebe uma licença pessoal, não exclusiva e revogável para criar currículos e cartas de apresentação. É proibido revender, alugar ou redistribuir a aplicação sem autorização.</div>
   <div class="pg-h">Responsabilidade pelo conteúdo</div>
@@ -1723,7 +1709,7 @@ async function opfsSave(json){
 function idbPut(k,v){ return idbOpen().then(db=>new Promise((res,rej)=>{ const tx=db.transaction("kv","readwrite"); tx.objectStore("kv").put(v,k); tx.oncomplete=()=>res(true); tx.onerror=()=>rej(tx.error); })).catch(()=>false); }
 function idbGet(k){ return idbOpen().then(db=>new Promise(res=>{ const r=db.transaction("kv").objectStore("kv").get(k); r.onsuccess=()=>res(r.result||null); r.onerror=()=>res(null); })).catch(()=>null); }
 function continueUrl(){ return location.origin+"/?continuar=1"; }
-function continueHtml(){ const u=continueUrl(); return '<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url='+u+'"><title>Continuar o meu CV</title></head><body style="font-family:sans-serif;padding:24px"><p><a href="'+u+'">Continuar o meu CV no Adivision Tech</a></p></body></html>'; }
+function continueHtml(){ const u=continueUrl(); return '<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url='+u+'"><title>Continuar o meu CV</title></head><body style="font-family:sans-serif;padding:24px"><p><a href="'+u+'">Continuar o meu CV no Criador de Curriculum Vitae</a></p></body></html>'; }
 async function writeFile(dir,name,data){ const f=await dir.getFileHandle(name,{create:true}); const w=await f.createWritable(); await w.write(data); await w.close(); }
 async function saveToDir(json,interactive){
   if(!window.showDirectoryPicker) return false;
@@ -1901,7 +1887,7 @@ requestPersist();
 autoPersistOnTap(); autoDirRestore();
 if(!localStorage.getItem(STORAGE_KEY)){ idbLoad().then(j=>{ if(j){ try{ state=Object.assign(defaultState(),JSON.parse(j)); render(); }catch(e){} } }); }
 (function(){
-  let show=!(currentView==="editor"); /* o card do fundador abre sempre, menos ao continuar o CV */
-  if(show) setTimeout(()=>openFounderSplash(true), 300); else setTimeout(backupReminder, 1500);
+  let show=true;
+  if(show) setTimeout(backupReminder, 1500);
 })();
 if("serviceWorker" in navigator && /^https?:/.test(location.protocol)){ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }

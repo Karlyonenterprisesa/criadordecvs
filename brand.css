@@ -1,4 +1,4 @@
-/* Adivision Tech — identidade visual partilhada com o ENCORP (mesma entidade: Alcartel Digital Vision · Karlyon Enterprise S.A.) Tokens, tipo de letra, cabeçalho, rodapé, cards e botões iguais aos do ENCORP (css/sbb.css). Carregar SEMPRE por último: depois de site.css e extras.css (e depois do <style> da app em index.html). NÃO mexe no papel do currículo (.cv-page): os temas de cor do CV (azul, vermelho, verde…) são do utilizador e ficam como estão. */
+/* Criador de Curriculum Vitae — identidade visual partilhada com o ENCORP (mesma entidade: Alcartel Digital Vision · Karlyon Enterprise S.A.) Tokens, tipo de letra, cabeçalho, rodapé, cards e botões iguais aos do ENCORP (css/sbb.css). Carregar SEMPRE por último: depois de site.css e extras.css (e depois do <style> da app em index.html). NÃO mexe no papel do currículo (.cv-page): os temas de cor do CV (azul, vermelho, verde…) são do utilizador e ficam como estão. */
 
 :root{
   /* tokens ENCORP */

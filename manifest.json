@@ -1,7 +1,7 @@
 {
  "id": "./",
- "name": "Adivision Tech",
- "short_name": "Adivision Tech",
+ "name": "Criador de Curriculum Vitae",
+ "short_name": "Criador de CV",
  "description": "Criador de CV & Carta de Apresentação",
  "start_url": "./",
  "scope": "./",
