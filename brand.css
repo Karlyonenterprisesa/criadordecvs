@@ -9,7 +9,7 @@
   --sbb-muted:#5b6b85;
   --sbb-line:#dfe6f0;
   --sbb-soft:#eef3fb;
-  --sbb-gold:#173972;
+  --sbb-gold:#e8a317;
   --sbb-w:1140px;
   --fonte-titulo:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --fonte-texto:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
@@ -18,7 +18,7 @@
   --navy:#0b1a33; --navy-900:#0b1a33; --navy-950:#0b1a33; --navy-800:#0f2547; --navy-700:#0a1850;
   --blue:#0148E0; --blue-600:#0148E0; --blue-500:#0a1850; --blue-100:#e7ecf4;
   --ink:#0f2547; --muted:#5b6b85; --line:#dfe6f0;
-  --gold:#173972; --gold-l:#173972; --gold-d:#173972;
+  --gold:#e8a317; --gold-l:#e8a317; --gold-d:#e8a317;
   --bg:#ffffff;
 }
 /* sem sombras nem relevo (como no ENCORP) */
