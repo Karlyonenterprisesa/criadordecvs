@@ -310,7 +310,7 @@ function renderHomeView(){
   const done = required.filter(s=>isFilled(s.id)).length;
   let html = `
   <div class="home-left">
-  <div class="hb" role="img" aria-label="Criador de Curriculum Vitae: crie o seu currículo vitae e carta de apresentação"><div><p class="hb-t">Crie o seu currículo e a sua carta de apresentação</p><p class="hb-s">Cinco modelos em A4, prontos para PDF, mesmo sem Internet.</p></div><div class="hb-art" aria-hidden="true"><i></i><i></i></div></div>
+  <img class="hb-img" src="/img/banner-1600.webp" srcset="/img/banner-800.webp 800w, /img/banner-1600.webp 1600w" sizes="100vw" width="1600" height="600" alt="Crie o seu Curriculum Vitae e a Carta de Apresentação: rápido, fácil, sem Internet, em PDF e gratuito">
   ${projBar()}
   ${homeActions()}
   </div>
@@ -1572,24 +1572,15 @@ function socialRow(){return `<div class="social-row" style="margin:0;">${["insta
 function renderAboutView(){
   return `
   <div class="pg-title">Sobre a Plataforma</div>
-  <div class="pg-card"><p><b>Criador de Curriculum Vitae</b> (Alcartel Digital Vision) é uma plataforma digital para construir, em poucos passos, um <b>Currículo Vitae</b> e uma <b>Carta de Apresentação</b> profissionais, em formato A4, prontos a guardar em PDF — tudo no próprio telemóvel, sem necessidade de Internet.</p>
-  <p>Plataforma gratuita, pensada para quem procura emprego em Moçambique e fala português.</p>
-  <div class="pg-quote">"Ferramentas que simplificam o processo, currículos que abrem portas."</div></div>
+  <button type="button" class="btn btn-sm" data-guia>Como usar a ferramenta</button>
+  <div class="pg-card"><p><b>Criador de Curriculum Vitae</b> é uma ferramenta gratuita para fazer o currículo e a carta de apresentação no telemóvel ou no computador, e guardá-los em PDF.</p></div>
+  <div class="pg-h">Quem somos</div>
+  <div class="pg-card"><p>Somos a Alcartel Digital Vision, com a Karlyon Enterprise S.A., em Beira, Sofala, Moçambique. Criamos ferramentas digitais simples para quem procura emprego ou uma nova oportunidade.</p></div>
+  <div class="pg-h">O que pode fazer aqui</div>
+  <div class="pg-card"><p>Escolher entre cinco modelos de CV, cada um com a sua carta. Trocar as cores, guardar o projecto e exportar em PDF.</p><p>Melhorar o perfil e a carta com ajuda de inteligência artificial (precisa de Internet).</p></div>
+  <div class="pg-h">Os seus dados</div>
+  <div class="pg-card"><p>O currículo fica guardado no seu dispositivo. Se usar a IA, o texto do perfil ou da carta e a sua profissão são enviados a um serviço externo (Anthropic) para serem reescritos.</p></div>
 
-  <div class="pg-h">Missão</div>
-  <div class="pg-card pg-mv">Simplificar a criação de currículos e cartas de apresentação profissionais, de forma acessível, offline e segura, para que cada candidato em Moçambique se apresente com clareza, qualidade e confiança.</div>
-  <div class="pg-h">Visão</div>
-  <div class="pg-card pg-mv">Ser a referência moçambicana em ferramentas digitais de carreira, abrindo portas a mais oportunidades de emprego através de tecnologia simples, fiável e pensada para a nossa realidade.</div>
-  <div class="pg-h">Valores</div>
-  <div class="pg-card"><p><b>Simplicidade</b> — tudo ao alcance de um toque.</p><p><b>Privacidade</b> — os seus dados ficam consigo, no seu dispositivo.</p><p><b>Acessibilidade</b> — funciona offline e em qualquer telemóvel.</p><p><b>Qualidade</b> — documentos limpos, legíveis e em formato A4.</p><p><b>Inovação</b> — melhoria contínua, com identidade moçambicana.</p></div>
-
-  <div class="pg-h">O que oferecemos</div>
-  ${pgItem(ICONS.personal,"Cinco modelos de CV","CV·A Executivo (com fotografia e barra lateral) e CV·B Tradicional (clássico, em coluna única).")}
-  ${pgItem(ICONS.coverLetter,"Carta de Apresentação","Carta com o mesmo estilo visual do currículo e contactos no rodapé.")}
-  ${pgItem(ICONS.skills,"Cores vivas e Relevo 3D","Azul, vermelho, verde, roxo, ciano, preto, combinações em preto · vermelho · branco e o tema Relevo 3D.")}
-  ${pgItem(ICONS.profile,"A4 vertical, sem limite de páginas","O currículo cresce automaticamente para 2, 3 ou mais páginas A4, conforme a sua experiência.")}
-  ${pgItem(ICONS.certifications,"Guardar em PDF","Imprima ou guarde apenas o documento — sem menus, sem opções de cor.")}
-  ${pgItem(ICONS.languages,"Offline e instalável","Funciona offline depois da primeira abertura e pode ser instalada como app no telemóvel.")}
 
   <div class="pg-h">Apoie o Projecto</div>
   <div class="pg-card apoio">

@@ -26,3 +26,8 @@
 .cv-page.v-E .sec-h{border-bottom:.6mm solid #003399;text-transform:uppercase}
 .cv-page.v-I .n-band{border-bottom:.4mm solid #111;color:#111}
 .cv-page.v-I .sec-h{color:#111;border-bottom:.3mm solid #999;text-transform:uppercase}
+.hb-img{display:block;width:100%;height:auto;margin:0 0 24px;border-radius:14px}
+#guia{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:#000a}
+#guia>div{background:#fff;color:#0b1a33;border-radius:16px;padding:24px;max-width:420px;max-height:90vh;overflow:auto}
+#guia li{margin:0 0 10px}
+#guia button{width:100%;padding:13px;border:0;border-radius:10px;background:#0b1d66;color:#fff;font-weight:700}
