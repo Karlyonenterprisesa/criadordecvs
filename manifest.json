@@ -1,19 +1,74 @@
 {
  "id": "./",
- "name": "Advision CV Builder",
- "short_name": "CV Builder",
- "description": "Crie o seu currículo e carta de apresentação, com funcionamento offline.",
+ "name": "Criador de Curriculum Vitae",
+ "short_name": "Criador de CV",
+ "description": "Criador de CV & Carta de Apresentação",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#ffffff",
- "theme_color": "#081226",
+ "theme_color": "#0b1a33",
  "lang": "pt-MZ",
- "categories": ["productivity", "business"],
+ "categories": [
+  "productivity",
+  "business"
+ ],
  "icons": [
-  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "prefer_related_applications": false,
+ "shortcuts": [
+  {
+   "name": "Continuar o meu CV",
+   "url": "./?continuar=1",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Criar currículo",
+   "url": "./",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Dicas de carreira",
+   "url": "/dicas-de-carreira",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
  ]
 }
