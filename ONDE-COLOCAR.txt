@@ -10,6 +10,7 @@ contactos.html
 cookies.html
 dicas-de-carreira.html
 erros-no-curriculo.html
+extras.css
 favicon-32.png
 favicon.ico
 icon-192.png
@@ -18,8 +19,10 @@ icon-80.png
 icon-maskable-192.png
 icon-maskable-512.png
 img/logo-adivision.webp
+index.html
 preparar-entrevista.html
 privacidade.html
+site.css
 sobre.html
 sw.js
 termos.html
