@@ -1,4 +1,4 @@
-const CACHE = "adivision-tech-v60";
+const CACHE = "adivision-tech-v62";
 const PRE = [
   "./", "index.html", "manifest.json",
   "icon-192.png", "icon-512.png", "icon-80.png", "apple-touch-icon.png", "favicon-32.png",

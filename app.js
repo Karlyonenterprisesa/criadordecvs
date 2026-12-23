@@ -313,6 +313,9 @@ function renderHomeView(){
   <img class="hb-img" src="/img/banner-1600.webp" srcset="/img/banner-800.webp 800w, /img/banner-1600.webp 1600w" sizes="100vw" width="1600" height="600" alt="Crie o seu Curriculum Vitae e a Carta de Apresentação: rápido, fácil, sem Internet, em PDF e gratuito">
   ${projBar()}
   ${homeActions()}
+  <div class="act-group cv"><div class="act-head"><span><b>Escolha o modelo</b><small>Vale para o CV e para a carta</small></span></div>
+    <div class="pv-models" role="group" aria-label="Modelo">${VERSIONS.map(v=>`<button type="button" class="pv-m${v.id===curVer()?' active':''}" data-ver="${v.id}" aria-pressed="${v.id===curVer()}"><span>${v.nome}</span><i class="pv-chk">✓</i></button>`).join("")}</div></div>
+  ${versionPicker(true)}
   </div>
   <div class="home-right">
   <div class="progress-line">Secções preenchidas: <strong>${done}</strong>/${required.length}</div>
@@ -366,7 +369,7 @@ function homeActions(){
   const L=homeDoc==="letter", p=L?"cl":"cv";
   const btn=(act,icon,label,main)=>`<button class="act-btn${main?' main':''}" data-act="${act}"><span class="ai">${ico(icon)}</span><span>${label}</span></button>`;
   return `<div class="act-group cv">
-    <div class="act-head"><span class="ah-ico">${ico("user")}</span><span class="ah-ico">${ico("mail")}</span><span><b>Currículo Vitae e Carta de Apresentação</b><small>Modelos e cores escolhem-se na pré-visualização</small></span></div>
+    <div class="act-head"><span class="ah-ico">${ico("user")}</span><span class="ah-ico">${ico("mail")}</span><span><b>Currículo Vitae e Carta de Apresentação</b><small>Escolha o modelo abaixo ou na pré-visualização</small></span></div>
     <div class="home-seg" role="group" aria-label="Documento">
       <button type="button" aria-pressed="${!L}" class="${!L?'on':''}" data-homedoc="cv">Currículo</button>
       <button type="button" aria-pressed="${L}" class="${L?'on':''}" data-homedoc="letter">Carta de Apresentação</button>
