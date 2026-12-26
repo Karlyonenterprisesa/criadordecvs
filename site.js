@@ -7,9 +7,9 @@
 (function () {
   "use strict";
   var CFG = {
-    ADSENSE_CLIENT: "ca-pub-5846610296337932",
+    ADSENSE_CLIENT: "ca-pub-6175631524178863",
     GA_ID: "",
-    AD_SLOT: "4435749589"
+    AD_SLOT: ""
   };
   var KEY = "adivision_consent_v1";
   var body = function () { return document.body; };
