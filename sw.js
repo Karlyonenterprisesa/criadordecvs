@@ -1,4 +1,4 @@
-const CACHE = "adivision-tech-v69";
+const CACHE = "adivision-tech-v70";
 const PRE = [
   "./", "index.html", "manifest.json",
   "icon-192.png", "icon-512.png", "icon-80.png", "apple-touch-icon.png", "favicon-32.png",
@@ -6,7 +6,7 @@ const PRE = [
   "site.css", "extras.css", "brand.css",
   "site.js", "pwa.js", "extras.js", "app.js", "apoiar.js",
   "dicas-de-carreira", "sobre", "apoiar", "contactos", "privacidade", "termos", "cookies",
-  "carta-de-apresentacao", "erros-no-curriculo", "preparar-entrevista"
+  "carta-de-apresentacao", "erros-no-curriculo", "preparar-entrevista", "curriculo-sem-experiencia", "procurar-emprego", "email-de-candidatura"
 ];
 
 self.addEventListener("install", e => {

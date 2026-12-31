@@ -1587,7 +1587,7 @@ function renderAboutView(){
   <div class="pg-h">Quem somos</div>
   <div class="pg-card"><p>Somos a Alcartel Digital Vision, com a Karlyon Enterprise S.A., em Beira, Sofala, Moçambique. Criamos ferramentas digitais simples para quem procura emprego ou uma nova oportunidade.</p></div>
   <div class="pg-h">O que pode fazer aqui</div>
-  <div class="pg-card"><p>Escolher entre cinco modelos de CV, cada um com a sua carta. Trocar as cores, guardar o projecto e exportar em PDF.</p><p>Melhorar o perfil e a carta com ajuda de inteligência artificial (precisa de Internet).</p></div>
+  <div class="pg-card"><p>Escolher entre três modelos de CV, cada um com a sua carta. Trocar as cores, guardar o projecto e exportar em PDF.</p><p>Melhorar o perfil e a carta com ajuda de inteligência artificial (precisa de Internet).</p></div>
   <div class="pg-h">Os seus dados</div>
   <div class="pg-card"><p>O currículo fica guardado no seu dispositivo. Se usar a IA, o texto do perfil ou da carta e a sua profissão são enviados a um serviço externo (Anthropic) para serem reescritos.</p></div>
 
