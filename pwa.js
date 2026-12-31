@@ -21,6 +21,7 @@
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
   window.addEventListener("appinstalled", function () { ls(K_DONE, "1"); deferred = null; remove(); });
 
+  window.AdivPWA = { install: function () { install(); }, instalada: standalone };
   if (installed()) return;
   if (!ls(K_FIRST)) ls(K_FIRST, String(Date.now()));
 
@@ -31,7 +32,7 @@
   function help() {
     var d = document.createElement("div");
     d.id = "pwaHelp"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
-    d.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(5,12,25,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px;font:15px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif";
+    d.style.cssText = "position:fixed;inset:0;z-index:100001;background:rgba(5,12,25,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px;font:15px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif";
     var txt = isIOS
       ? "Toque no botão <b>Partilhar</b> (quadrado com seta) e escolha <b>Adicionar ao ecrã principal</b>."
       : "Abra o menu do navegador (⋮) e escolha <b>Instalar aplicação</b> ou <b>Adicionar ao ecrã principal</b>.";

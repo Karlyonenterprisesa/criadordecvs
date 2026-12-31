@@ -8,7 +8,7 @@
   "use strict";
   var CFG = {
     ADSENSE_CLIENT: "ca-pub-6175631524178863",
-    GA_ID: "",
+    GA_ID: "G-MTEPSXR3HZ",
     AD_SLOT: ""
   };
   var KEY = "adivision_consent_v1";
@@ -19,7 +19,7 @@
   /* Consent Mode v2: tudo negado por defeito, antes de qualquer script Google */
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", wait_for_update: 500 });
+  if (!window.__cd) window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", wait_for_update: 500 });
 
   function get() { try { var v = localStorage.getItem(KEY); if (v === null) { var o = localStorage.getItem("advision_consent_v1"); if (o !== null) { localStorage.setItem(KEY, o); localStorage.removeItem("advision_consent_v1"); v = o; } } return v; } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -65,7 +65,7 @@
     d.id = "cookieBanner"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Aviso de cookies");
     d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#0b1a33;color:#fff;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(0,0,0,.3);font:14px/1.5 Outfit,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif";
     d.innerHTML = '<div style="max-width:860px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap">' +
-      '<p style="margin:0;flex:1 1 280px">Usamos cookies opcionais para anúncios (Google), só com o seu consentimento. A criação do CV não depende deles. <a href="/cookies" style="color:#fff;text-decoration:underline">Saber mais</a></p>' +
+      '<p style="margin:0;flex:1 1 280px">Usamos cookies para anúncios (Google). Os anúncios personalizados e as estatísticas só são activados com o seu consentimento. A criação do CV não depende deles. <a href="/cookies" style="color:#fff;text-decoration:underline">Saber mais</a></p>' +
       '<button id="ckNo" type="button" style="min-height:44px;padding:0 18px;border-radius:3px;border:1.5px solid #fff;background:transparent;color:#fff;font-weight:800;text-transform:uppercase;font-family:inherit">Recusar</button>' +
       '<button id="ckYes" type="button" style="min-height:44px;padding:0 18px;border-radius:3px;border:0;background:#0148E0;color:#fff;font-weight:800;text-transform:uppercase;font-family:inherit">Aceitar</button></div>';
     document.body.appendChild(d);
@@ -77,7 +77,7 @@
     if (m && needs) { m.hidden = false; m.addEventListener("click", function (e) { e.preventDefault(); banner(); }); }
     if (!needs) return;
     var c = get();
-    var showBanner = !!CFG.GA_ID || (!!CFG.ADSENSE_CLIENT && adsPage());
+    var showBanner = needs;
     if (c === "granted") activate(); else if (c !== "denied" && showBanner) banner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

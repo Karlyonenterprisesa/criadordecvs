@@ -1293,16 +1293,16 @@ function renderCvListSection(title, iconName, items, mapFn){
 /* ---------------- VERSÕES (A · Executivo, B · Clássico, C · Corporativo) ---------------- */
 const PH_TXT={"Perfil Profissional":"Escreva aqui um resumo do seu perfil profissional.","Dados Pessoais":"Residência, telefone, e-mail, LinkedIn / Website, data de nascimento e nacionalidade.","Perfil":"Escreva aqui um resumo do seu perfil profissional.","Formação Académica":"Curso, instituição, período e descrição.","Certificações":"Cursos e certificados: instituição, ano e descrição.","Experiência Profissional":"Cargo, instituição, período e descrição das funções.","Habilidades":"Adicione as suas habilidades.","Idiomas":"Idioma e nível.","Referências":"Nome, cargo e contacto."};
 const PH_CONTACTS=[["pin","Residência"],["phone","Telefone"],["mail","E-mail"],["link","LinkedIn / Website"]];
-const VERSIONS=[{id:"A",nome:"Executivo"},{id:"B",nome:"Tradicional"},{id:"M",nome:"Moderno"},{id:"E",nome:"Europeu"},{id:"I",nome:"Internacional"}];
+const VERSIONS=[{id:"A",nome:"Executivo"},{id:"B",nome:"Tradicional"},{id:"S",nome:"Simples"}];
 const TEMAS=[
   ["tricolor","Vermelho · Branco · Preto",["#ffffff","#ff1a1a","#0a0a0a"],"#0a0a0a","#ff1a1a"],
-  ["brancovermelho","Vermelho · Branco",["#e10b17","#ffffff"],"#e10b17","#9e0710"],
+  ["grafite","Cinzento ardósia · Branco",["#3d4a57","#ffffff"],"#3d4a57","#6b7785"],
   ["pretobranco","Branco · Preto",["#ffffff","#0a0a0a"],"#0a0a0a","#8a8a8a"],
   ["vermelhopreto","Vermelho · Preto",["#e10b17","#0a0a0a"],"#e10b17","#0a0a0a"],
   ["azulbranco","Azul escuro · Branco",["#0b1d66","#ffffff"],"#0b1d66","#2a4396"]
 ];
-function curTema(){const c=state.ui&&state.ui.cor;const m={relevo:"tricolor",preto:"pretobranco",azulvermelho:"azulbranco",todas:"brancovermelho"};const k=m[c]||c;return TEMAS.some(t=>t[0]===k)?k:"tricolor";}
-function curVer(){const v=state.ui&&state.ui.version;if(v==="M"||v==="E"||v==="I") return v; return (v==="B"||v==="C"||v==="S")?"B":"A";}
+function curTema(){const c=state.ui&&state.ui.cor;const m={relevo:"tricolor",preto:"pretobranco",azulvermelho:"azulbranco",todas:"grafite",brancovermelho:"grafite"};const k=m[c]||c;return TEMAS.some(t=>t[0]===k)?k:"grafite";}
+function curVer(){const v=state.ui&&state.ui.version;if(v==="S") return "S"; return (v==="B"||v==="C")?"B":"A";}
 function temaNome(c){return (TEMAS.find(t=>t[0]===c)||TEMAS[0])[1];}
 function versionPicker(compact){
   const cur=curVer(), cor=curTema(); const T=TEMAS.find(t=>t[0]===cor)||TEMAS[0];
@@ -1415,24 +1415,8 @@ function buildDoc(letter){
     cvBlocks().forEach(([t,items,fn])=>{h+=sec(t,entries(items,fn));});
     return h;
   };
-  const headN=`<div class="s-top-w"></div><div class="s-head"><div class="n-id">${v==="I"?"":photo("n-photo")}<div><div class="d-name">${nameC}</div><div class="d-role">${roleH}</div></div></div>${strip("n-band")}</div>`;
   let html;
-  if(v!=="A"&&v!=="B"){
-    if(letter) html=`${headN}<div class="l-wrap">${letterCore(EN()?"To":"Ao")}</div><div class="s-bar"></div>`;
-    else {
-      const list=a=>a.length?`<ul class="n-list">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
-      const blocks=cvBlocks().map(([t,items,fn])=>[t,sec(t,entries(items,fn)),items.length]);
-      const prof=sec("Perfil Profissional",state.profile?`<p>${esc(tx(state.profile))}</p>`:"");
-      let mid=blocks.map(b=>b[1]).join("");
-      if(v==="M"){
-        const ex=blocks.find(b=>/Experi/.test(b[0])), ed=blocks.find(b=>/Forma/.test(b[0]));
-        if(ex&&ed&&ex[2]<=3&&ed[2]<=3) mid=`<div class="sec pair"><div>${ex[1]}</div><div>${ed[1]}</div></div>`+blocks.filter(b=>b!==ex&&b!==ed).map(b=>b[1]).join("");
-      }
-      const pd=pi.filter(x=>x[2]).map(x=>esc(x[1]));
-      html=`${headN}<div class="s-body">${prof}${v==="I"?"":sec("Dados Pessoais",list(pd))}${mid}${sec("Habilidades",list(state.skills.map(k=>esc(tx(k.nome)))))}${sec("Idiomas",list(state.languages.map(l=>esc(tx(l.idioma))+" — <b>"+esc(lvlT(l.nivel))+"</b>")))}${pf?sec("Portfólio",pf):""}${sec("Referências",refs)}</div><div class="s-bar"></div>`;
-    }
-  }
-  else {
+  {
     if(letter){
       html=`${v==="A"?headA:headC}<div class="l-wrap">${letterCore(EN()?"To":"Ao")}</div>${foot()}`;
     } else {
@@ -1442,7 +1426,7 @@ function buildDoc(letter){
       html=`${v==="A"?headA:headC}<div class="s-body">${dp}${main()}${sec("Habilidades",mk(state.skills.map(k=>["f-sk",esc(tx(k.nome))])))}${sec("Idiomas",mk(state.languages.map(l=>["f-lg",esc(tx(l.idioma))+" — <b>"+esc(lvlT(l.nivel))+"</b>"])))}${pf?sec("Portfólio",pf):""}${sec("Referências",refs)}</div><div class="s-bar"></div>`;
     }
   }
-  setPage("t-sem v-"+v+(v==="A"?" has-foto":"")+(letter?" is-letter":""),html);
+  setPage("t-sem v-"+(v==="S"?"B v-S":v)+(v==="A"?" has-foto":"")+(letter?" is-letter":""),html);
 }
 
 /* ---------------- PAGE FIT (auto-scale to <=3 A4 pages, then fit to mobile width) ---------------- */
@@ -1539,14 +1523,25 @@ function cvCode(){
   return state.cvCode;
 }
 window.cvCode=cvCode;
+/* Nome do PDF = título da página no momento de imprimir */
+let _tituloOriginal=null, _tituloT=null;
+function tituloPdf(){
+  const carta=previewMode==="letter";
+  const tipo=EN() ? (carta?"Cover Letter":"Curriculum Vitae") : (carta?"Carta de Apresentação":"Currículo Vitae");
+  const nome=(state.personal.nome||"").replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim();
+  if(_tituloOriginal===null) _tituloOriginal=document.title;
+  clearTimeout(_tituloT);
+  document.title=nome ? `${tipo} - ${nome}` : tipo;
+}
+/* repõe com atraso: no telemóvel o afterprint pode disparar antes de o ficheiro ser guardado */
+function reporTitulo(){
+  clearTimeout(_tituloT);
+  _tituloT=setTimeout(()=>{ if(_tituloOriginal!==null){ document.title=_tituloOriginal; _tituloOriginal=null; } },60000);
+}
+window.addEventListener("afterprint",reporTitulo);
 function savePdf(){
   if(window.CVX&&CVX.busy&&CVX.busy()){ toast("A traduzir o documento…"); CVX.wait(()=>setTimeout(savePdf,250)); return; }
-  const docLabel = previewMode==="letter" ? "Carta_de_Apresentacao" : "Curriculo_Vitae";
-  const nome = (state.personal.nome||"Documento").trim().replace(/\s+/g,"_") || "Documento";
-  const prevTitle = document.title;
-  document.title = `${nome}_${docLabel}`;
-  const restore = ()=>{ document.title = prevTitle; window.removeEventListener("afterprint", restore); };
-  window.addEventListener("afterprint", restore);
+  tituloPdf();
   cvPrintPrep();
   window.print();
 }
@@ -1560,7 +1555,7 @@ document.getElementById("navPrint").addEventListener("click", ()=>{
   setTimeout(savePdf, 150);
 });
 window.addEventListener("resize", ()=>{ if(currentView==="preview") fitToPages(); });
-window.addEventListener("beforeprint", ()=>{ if(currentView!=="preview"){ currentView="preview"; render(); } cvPrintPrep(); });
+window.addEventListener("beforeprint", ()=>{ if(currentView!=="preview"){ currentView="preview"; render(); } tituloPdf(); cvPrintPrep(); });
 window.addEventListener("afterprint", ()=>{ window._cvPrinting=false; if(currentView==="preview") fitToPages(); });
 function cvPrintPrep(){ const pg=document.getElementById("cvPage"); if(!pg||!pg._src||/is-letter/.test(pg.className)) return; window._cvPrinting=true; pg.style.transform="none"; cvLayout(pg,true); }
 

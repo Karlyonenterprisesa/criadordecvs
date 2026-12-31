@@ -1,8 +1,8 @@
-const CACHE = "adivision-tech-v63";
+const CACHE = "adivision-tech-v67";
 const PRE = [
   "./", "index.html", "manifest.json",
   "icon-192.png", "icon-512.png", "icon-80.png", "apple-touch-icon.png", "favicon-32.png",
-  "v2.css", "v2.js", "img/banner-800.webp", "img/banner-1600.webp", "img/fundador.webp", "img/fundador-splash.webp", "img/sacaita-perfil.webp",
+  "v2.css", "v2.js", "img/banner-800.webp", "img/banner-1600.webp", "img/fundador.webp",
   "site.css", "extras.css", "brand.css",
   "site.js", "pwa.js", "extras.js", "app.js", "apoiar.js",
   "dicas-de-carreira", "sobre", "apoiar", "contactos", "privacidade", "termos", "cookies",
