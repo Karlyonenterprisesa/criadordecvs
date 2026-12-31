@@ -145,5 +145,6 @@
   }
  ],
  "cleanUrls": true,
- "outputDirectory": "."
+ "outputDirectory": ".",
+ "buildCommand": ""
 }
