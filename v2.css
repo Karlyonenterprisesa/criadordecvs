@@ -25,3 +25,8 @@
 #guia h2{text-align:center}
 #guia button+button{margin-top:8px;background:#e7ecf4;color:#0b1d66}
 @media print{.adsbygoogle,.google-auto-placed{display:none!important}}
+/* Os 3 modelos numa só linha */
+body :is(.pv-models,.pk-vers){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+body :is(.pv-m,.pk-ver){min-width:0!important;width:auto!important;grid-column:auto!important;padding-left:4px!important;padding-right:4px!important}
+body :is(.pv-m,.pk-ver) span{font-size:13px!important}
+body :is(.pv-m,.pk-ver) [class*="chk"],body :is(.pv-m,.pk-ver)::after{display:none!important}
