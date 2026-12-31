@@ -30,3 +30,12 @@ body :is(.pv-models,.pk-vers){display:grid!important;grid-template-columns:repea
 body :is(.pv-m,.pk-ver){min-width:0!important;width:auto!important;grid-column:auto!important;padding-left:4px!important;padding-right:4px!important}
 body :is(.pv-m,.pk-ver) span{font-size:13px!important}
 body :is(.pv-m,.pk-ver) [class*="chk"],body :is(.pv-m,.pk-ver)::after{display:none!important}
+
+/* botão Limpar todos os dados */
+.clear-all{display:block;width:100%;margin:8px 0;padding:10px;background:#fff;border:1.5px solid #b42318;border-radius:8px;color:#b42318;font:600 14px/1.2 inherit;cursor:pointer}
+/* impressão: só a folha, sem avisos nem folha extra */
+@media print{
+  #cookieBanner,#toast,#guia,.cfm-overlay,[class^="pwa-"]{display:none!important}
+  html body.is-app,body.is-app .app,body.is-app #appContent,body.is-app .view-preview,body.is-app #cvScaleWrap{margin:0!important;padding:0!important;min-height:0!important;height:auto!important;box-shadow:none!important}
+  body.is-app #cvPage{margin:0!important;box-shadow:none!important}
+}

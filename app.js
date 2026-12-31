@@ -378,9 +378,21 @@ function homeActions(){
   </div>`;
 }
 function projBar(){
-  return `<div class="proj-bar"><button class="proj-main" data-proj="save">Guardar projecto</button><button data-proj="open">Abrir projecto</button><input type="file" id="projFile" accept=".json,application/json" style="display:none"></div>`;
+  return `<div class="proj-bar"><button class="proj-main" data-proj="save">Guardar projecto</button><button data-proj="open">Abrir projecto</button><input type="file" id="projFile" accept=".json,application/json" style="display:none"></div><button type="button" class="clear-all" data-clear>Limpar todos os dados</button>`;
+}
+async function clearAllData(){
+  const ui=state.ui;
+  state=defaultState(); state.ui=ui; openForm=null;
+  saveState();
+  const json=JSON.stringify(state);
+  await idbPut(STORAGE_KEY,json); await opfsSave(json);
+  try{ await saveToDir(json,false); }catch(e){}
+  /* apaga também as traduções guardadas e recarrega para limpar a memória */
+  try{ localStorage.removeItem("adv_tr_en_v1"); sessionStorage.setItem("adv_limpo","1"); }catch(e){}
+  location.reload();
 }
 function bindHomeEvents(){
+  document.querySelectorAll("[data-clear]").forEach(b=>b.addEventListener("click",()=>askConfirm("Apagar todos os dados do CV e da carta? Não é possível desfazer. As cópias que já descarregou não são apagadas.",clearAllData,"Apagar tudo")));
   document.querySelectorAll("[data-proj]").forEach(b=>b.addEventListener("click",()=>{
     const a=b.dataset.proj;
     if(a==="save") saveProject(); else if(a==="link") copyContinueLink(); else document.getElementById("projFile").click();
@@ -1617,7 +1629,7 @@ function renderPrivacyView(){
   <div class="pg-h">Fotografia</div>
   <div class="pg-card">A fotografia é guardada no dispositivo e só aparece no modelo que a utiliza (CV·A Executivo). Pode removê-la a qualquer momento em <b>Dados Pessoais</b>.</div>
   <div class="pg-h">Controlo e eliminação</div>
-  <div class="pg-card">Pode editar ou eliminar qualquer registo na aplicação. Para apagar tudo, limpe os dados do site nas definições do navegador. Atenção: sem cópia em PDF, os dados apagados não podem ser recuperados.</div>
+  <div class="pg-card">Pode editar ou eliminar qualquer registo na aplicação. Para apagar os dados do CV e da carta, use o botão «Limpar todos os dados» no Início. Atenção: sem cópia em PDF, os dados apagados não podem ser recuperados.</div>
   <div class="pg-h">Alterações</div>
   <div class="pg-card">Esta política pode ser actualizada periodicamente. Última actualização: Outubro 2026.</div>
   <div class="pg-h">Dúvidas sobre privacidade</div>
@@ -1872,6 +1884,7 @@ tipsModal.addEventListener("click", (e)=>{
 
 if(/[?&]continuar=1/.test(location.search)){ currentView="editor"; try{ history.replaceState(null,"",location.pathname); }catch(e){} }
 render();
+try{ if(sessionStorage.getItem("adv_limpo")){ sessionStorage.removeItem("adv_limpo"); toast("Dados apagados."); } }catch(e){}
 requestPersist();
 autoPersistOnTap(); autoDirRestore();
 if(!localStorage.getItem(STORAGE_KEY)){ idbLoad().then(j=>{ if(j){ try{ state=Object.assign(defaultState(),JSON.parse(j)); render(); }catch(e){} } }); }
