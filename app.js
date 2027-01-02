@@ -643,9 +643,13 @@ function renderReferencesEditor(){
   html += `<div class="entry-form ${isOpen?'open':''}">`;
   if(isOpen){
     html += `
-    <div class="field"><label>Nome</label><input type="text" id="ff_references_nome" value="${esc(editing?editing.nome:'')}"></div>
-    <div class="field"><label>Cargo</label><input type="text" id="ff_references_cargo" value="${esc(editing?editing.cargo:'')}"></div>
-    <div class="field"><label>Contacto</label><input type="text" id="ff_references_contacto" value="${esc(editing?editing.contacto:'')}"></div>
+    <div class="field"><label>Nome da pessoa</label><input type="text" id="ff_references_nome" placeholder="" value="${esc(editing&&editing.nome?editing.nome:'')}"></div>
+    <div class="field"><label>Instituição onde trabalha</label><input type="text" id="ff_references_instituicao" placeholder="" value="${esc(editing&&editing.instituicao?editing.instituicao:'')}"></div>
+    <div class="field"><label>Cidade / local</label><input type="text" id="ff_references_local" placeholder="" value="${esc(editing&&editing.local?editing.local:'')}"></div>
+    <div class="field"><label>Relação consigo</label><input type="text" id="ff_references_categoria" placeholder="Ex: Antigo chefe, Supervisor, Colega" value="${esc(editing&&editing.categoria?editing.categoria:'')}"></div>
+    <div class="field"><label>Cargo (na altura em que trabalharam juntos ou actual)</label><input type="text" id="ff_references_cargo" placeholder="" value="${esc(editing&&editing.cargo?editing.cargo:'')}"></div>
+    <div class="field"><label>Telefone</label><input type="tel" id="ff_references_contacto" placeholder="" value="${esc(editing&&editing.contacto?editing.contacto:'')}"></div>
+    <div class="field"><label>E-mail</label><input type="email" id="ff_references_email" placeholder="" value="${esc(editing&&editing.email?editing.email:'')}"></div>
     <div class="form-actions">
       <button class="btn btn-ghost" data-cancelform="references">Cancelar</button>
       <button class="btn btn-primary" data-saveform="references" data-id="${editing?editing.id:''}">Guardar</button>
@@ -817,6 +821,7 @@ function bindReferences(){
       const entry = id ? state.references.find(i=>i.id===id) : {id:uid()};
       entry.nome = document.getElementById("ff_references_nome").value;
       entry.cargo = document.getElementById("ff_references_cargo").value;
+      ["instituicao","local","categoria","email"].forEach(k=>entry[k]=document.getElementById("ff_references_"+k).value.trim());
       entry.contacto = document.getElementById("ff_references_contacto").value;
       if(!id) state.references.push(entry);
       openForm=null; saveState(); refreshEditorInner();
@@ -892,6 +897,7 @@ function bindEditorEvents(){
   else if(activeSection==="languages") bindLanguages();
   else if(activeSection==="portfolio") bindPortfolio();
   else if(activeSection==="portfolio") bindPortfolio();
+  else if(activeSection==="references") bindReferences();
   else if(activeSection==="coverLetter") bindCoverLetter();
 }
 
@@ -904,6 +910,7 @@ function refreshEditorInner(){
   else if(activeSection==="skills") bindSkills();
   else if(activeSection==="languages") bindLanguages();
   else if(activeSection==="portfolio") bindPortfolio();
+  else if(activeSection==="references") bindReferences();
   else if(activeSection==="coverLetter") bindCoverLetter();
   document.querySelectorAll(".chip-tab").forEach(tab=>tab.classList.toggle("active", tab.dataset.section===activeSection));
 }
@@ -1212,7 +1219,7 @@ function buildCvHtml(){
   {
     const _re=!state.references.length;
     html += `<div class="cv-section${_re?' ph-sec':''}"><div class="cv-h"><span class="ico">${ico('trophy')}</span>Referências</div>`;
-    html += `<div class="cv-refs">${_re?`<div class="cv-placeholder">${PH_TXT["Referências"]}</div>`:""}${state.references.map(r=>`<div class="cv-ref"><b>${esc(r.nome)}</b><br>${esc(r.cargo)}${r.contacto?('<br>'+esc(r.contacto)):''}</div>`).join("")}</div></div>`;
+    html += `<div class="cv-refs">${_re?`<div class="cv-placeholder">${PH_TXT["Referências"]}</div>`:""}${state.references.map(r=>`<div class="cv-ref"><b>${esc(r.nome)}</b>${[r.cargo,r.categoria,r.instituicao,r.local,r.contacto,r.email].filter(Boolean).map(x=>'<br>'+esc(x)).join('')}</div>`).join("")}</div></div>`;
   }
 
   html += `</div>`;
@@ -1413,7 +1420,7 @@ function buildDoc(letter){
     const inner=`<div class="en-row"><span class="en-t">${esc(e.title||"")}</span>${e.period?`<span class="en-y">${e.period}</span>`:""}</div>${sb?`<div class="en-s">${esc(sb)}</div>`:""}${ulHtml(e.desc,"en-d")}`;
     return lg?`<div class="en has-logo">${lg}<div class="en-main">${inner}</div></div>`:`<div class="en">${inner}</div>`;}).join("");
   const head=`<div class="d-name">${nameH}</div><div class="d-role">${roleH}</div><div class="d-rule"></div>`;
-  const refs=state.references.length?state.references.map(r=>`<div class="en"><div class="en-t">${esc(r.nome)}</div><div class="en-s">${esc([tx(r.cargo),r.contacto].filter(Boolean).join(" | "))}</div></div>`).join(""):"";
+  const refs=state.references.length?state.references.map(r=>`<div class="en"><div class="en-t">${esc(r.nome)}</div><div class="en-s">${esc([tx(r.cargo),tx(r.categoria||""),r.instituicao,r.local,r.contacto,r.email].filter(Boolean).join(" | "))}</div></div>`).join(""):"";
   const pfg={}; (state.portfolio||[]).forEach(p=>{ if(!(p.nome||"").trim()&&!(p.contacto||"").trim()) return; const k=(p.cargo||"").trim()||"Outros"; (pfg[k]=pfg[k]||[]).push(p); });
   const pfRow=p=>{ const u=pfUrl(p.contacto), t=(p.nome||"").trim(), im=p.img?`<img class="pf-img" src="${p.img}" alt="">`:"";
     const lbl=(p.btn||"").trim()||"Ver portfólio";
@@ -1587,9 +1594,9 @@ function renderAboutView(){
   <div class="pg-h">Quem somos</div>
   <div class="pg-card"><p>Somos a Alcartel Digital Vision, com a Karlyon Enterprise S.A., em Beira, Sofala, Moçambique. Criamos ferramentas digitais simples para quem procura emprego ou uma nova oportunidade.</p></div>
   <div class="pg-h">O que pode fazer aqui</div>
-  <div class="pg-card"><p>Escolher entre três modelos de CV, cada um com a sua carta. Trocar as cores, guardar o projecto e exportar em PDF.</p><p>Melhorar o perfil e a carta com ajuda de inteligência artificial (precisa de Internet).</p></div>
+  <div class="pg-card"><p>Escolher entre três modelos de CV, cada um com a sua carta. Trocar as cores, guardar o projecto e exportar em PDF.</p></div>
   <div class="pg-h">Os seus dados</div>
-  <div class="pg-card"><p>O currículo fica guardado no seu dispositivo. Se usar a IA, o texto do perfil ou da carta e a sua profissão são enviados a um serviço externo (Anthropic) para serem reescritos.</p></div>
+  <div class="pg-card"><p>O currículo fica guardado no seu dispositivo.</p></div>
 
 
   <div class="pg-h">Apoie o Projecto</div>
